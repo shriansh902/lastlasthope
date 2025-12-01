@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Godot 3 specific ignores (keep just in case)
+.import/
+export_presets.cfg
+
+# Mono/C# ignores (if you use C# version)
+.mono/
+*.csproj
+*.sln

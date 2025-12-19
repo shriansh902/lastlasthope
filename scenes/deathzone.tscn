@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://v05o5qv0rfbn"]
+
+[ext_resource type="Script" uid="uid://b6cn246n3kojq" path="res://deathzone.gd" id="1_g3cgl"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xw4d1"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_g3cgl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("WorldBoundaryShape2D_xw4d1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

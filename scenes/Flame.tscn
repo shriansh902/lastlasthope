@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://dqdck0dpdlnff"]
+
+[ext_resource type="Texture2D" uid="uid://dbw3f7jmlaxjn" path="res://assets/sprites/flame.png" id="1_dg5d3"]
+[ext_resource type="Script" uid="uid://ck0tvcat5g074" path="res://scripts/flame.gd" id="1_x50ei"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a44u2"]
+size = Vector2(336, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kddwg"]
+atlas = ExtResource("1_dg5d3")
+region = Rect2(0, 0, 839, 141)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y35ty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kddwg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_x50ei")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-153, -37)
+shape = SubResource("RectangleShape2D_a44u2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-159, -36)
+scale = Vector2(0.45172828, 0.49645397)
+sprite_frames = SubResource("SpriteFrames_y35ty")
+speed_scale = 0.8

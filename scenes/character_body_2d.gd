@@ -1,0 +1,177 @@
+extends CharacterBody2D
+
+@onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
+@onready var coyote: Timer = %coyote
+@onready var cooldown_glide: Timer = %cooldownGlide
+@onready var ledge_climb_ray_cast: RayCast2D = %LedgeClimbRayCast
+@onready var ledge_space_ray_cast: RayCast2D = %LedgeSpaceRayCast
+@onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
+
+
+enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT}
+var ActiveState = STATE.FALL
+var can_double_jump = true
+var facingDir = 1.0
+
+const  InitialVelocity = 280
+const Gravity = 1500
+const JumpVelocity = -500
+const DoubleJumpVelocity = -450
+const GlideVelocity = 135
+const GlideGravity = 200
+const LEDGE_JUMP_VELOCITY := -500.0
+
+var UnlockDoubleJump = true
+var UnlockGlide = false
+
+var UnlockEnvironmentPhasing = false
+var UnlockInvisibility = false
+var UnlockPulseHorizontal = false
+var UnlockPulseCircular = false
+var UnlockHealing = false
+var UnlockElementInfusion = false
+var UnlockClone = false
+var UnlockStunSlow = false
+
+func _ready() -> void:
+	start_step_process(ActiveState)
+	ledge_climb_ray_cast.add_exception(self)
+
+func _physics_process(delta: float) -> void:
+	current_process(delta)
+	$Label.text = "State: %s" % [STATE.keys()[ActiveState]]
+	move_and_slide()
+
+
+func start_step_process(ToState : STATE):
+	var previous = ActiveState
+	ActiveState = ToState
+	
+	match ActiveState:
+		STATE.FALL:
+			#if previous != STATE.DOUBLE_JUMP:
+			animated_sprite_2d.play("fall")
+			if previous == STATE.WALK:
+				coyote.start()
+
+		STATE.WALK:
+			can_double_jump = true
+
+		STATE.JUMP:
+			animated_sprite_2d.play("jump")
+			velocity.y = JumpVelocity
+			coyote.stop()
+			
+		STATE.DOUBLE_JUMP:
+			animated_sprite_2d.play("doublejump")
+			velocity.y = DoubleJumpVelocity
+			can_double_jump = false
+			
+		STATE.GLIDE:
+			if cooldown_glide.time_left > 0:
+				ActiveState = previous
+				return
+			animated_sprite_2d.play("new_animation")
+			velocity.y = 0
+			
+		STATE.WALL_CLIMB:
+			animated_sprite_2d.play("new_animation_5")
+			velocity = Vector2.ZERO
+			global_position.y = ledge_climb_ray_cast.get_collision_point().y
+			can_double_jump = true
+			
+		STATE.WALL_JUMP:
+			animated_sprite_2d.play("jump")
+			velocity.y = LEDGE_JUMP_VELOCITY
+			
+func current_process(delta: float):
+	match ActiveState:
+		STATE.FALL:
+			velocity.y = move_toward(velocity.y , InitialVelocity, delta * Gravity)
+			Movement()
+			if is_on_floor():
+				start_step_process(STATE.WALK)
+			elif Input.is_action_just_pressed("ui_up"):
+				if coyote.time_left > 0:
+					start_step_process(STATE.JUMP)
+				elif can_double_jump :
+					if UnlockDoubleJump == true:
+						start_step_process(STATE.DOUBLE_JUMP)
+				else:
+					start_step_process(STATE.GLIDE)
+			elif is_input_toward_facing() and is_ledge() and is_space():
+				start_step_process(STATE.WALL_CLIMB)
+
+		STATE.WALK:
+			if Input.get_axis("ui_left","ui_right"):
+				animated_sprite_2d.play("run")
+			else:
+				animated_sprite_2d.play("idle2n")
+			if not is_on_floor():
+				start_step_process(STATE.FALL)
+			elif Input.is_action_just_pressed("ui_up"):
+				start_step_process(STATE.JUMP)
+			Movement()
+
+		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.WALL_JUMP:
+			velocity.y = move_toward(velocity.y,0 ,Gravity*delta)
+			if Input.is_action_just_released("ui_up") or velocity.y >= 0:
+				velocity.y = 0
+				start_step_process(STATE.FALL)
+			Movement()
+
+		STATE.GLIDE:
+			velocity.y = move_toward(velocity.y ,GlideVelocity, delta * GlideGravity)
+			Movement()
+			if is_on_floor():
+				start_step_process(STATE.WALK)
+			elif Input.is_action_just_released("ui_up"):
+				cooldown_glide.start()
+				start_step_process(STATE.FALL)
+			elif is_input_toward_facing() and is_ledge() and is_space():
+				start_step_process(STATE.WALL_CLIMB)
+
+		STATE.WALL_CLIMB:
+			if not animated_sprite_2d.is_playing():
+				animated_sprite_2d.play("new_animation_5")
+				var offset = ledge_climbing_offset()
+				offset.x *= facingDir
+				position += offset
+				start_step_process(STATE.WALK)
+			elif Input.is_action_just_pressed("ui_up"):
+				var progress := inverse_lerp(0, animated_sprite_2d.sprite_frames.get_frame_count("new_animation_5"), animated_sprite_2d.frame)
+				var offset := ledge_climbing_offset()
+				offset.x *= facingDir * progress
+				position += offset
+				start_step_process(STATE.WALL_JUMP)
+
+func Movement() -> void:
+	var input = signf(Input.get_axis("ui_left","ui_right"))
+	if input:
+		animated_sprite_2d.flip_h = input < 0
+		facingDir = input
+		ledge_climb_ray_cast.position.x = input * absf(ledge_climb_ray_cast.position.x)
+		ledge_climb_ray_cast.target_position.x = input * absf(ledge_climb_ray_cast.target_position.x)
+		ledge_climb_ray_cast.force_raycast_update()
+	velocity.x = input * InitialVelocity
+
+func is_input_toward_facing() -> bool:
+	return signf(Input.get_axis("ui_left", "ui_right")) == facingDir
+
+func is_ledge() -> bool:
+	return is_on_wall_only() and \
+	ledge_climb_ray_cast.is_colliding() and \
+	ledge_climb_ray_cast.get_collision_normal().is_equal_approx(Vector2.UP)
+	
+func is_space() -> bool:
+	ledge_space_ray_cast.global_position = ledge_climb_ray_cast.get_collision_point()
+	ledge_space_ray_cast.force_raycast_update()
+	return not ledge_space_ray_cast.is_colliding()
+
+func ledge_climbing_offset() -> Vector2:
+	var shape := collision_shape_2d.shape
+	if shape is CapsuleShape2D:
+		return Vector2(shape.radius * 2.0, -shape.height * 0.5)
+	if shape is RectangleShape2D:
+		return Vector2(shape.size.x, -shape.size.y * 0.5)
+	return Vector2.ZERO

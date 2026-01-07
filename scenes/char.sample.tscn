@@ -1,0 +1,134 @@
+[gd_scene load_steps=15 format=3 uid="uid://dx6gxa2ircb3j"]
+
+[ext_resource type="Texture2D" uid="uid://cmytq3mia663" path="res://sprites/CharacterPack-Version1/Character-Weapon/Character-run-weapon-no-arm-move.png" id="1_nxugl"]
+
+[sub_resource type="GDScript" id="GDScript_nxugl"]
+script/source = "extends CharacterBody2D
+
+var speed_x = 120
+var jump_speed = -350
+var gravity = 500
+var jump = false
+var right = false
+var left = false
+
+
+func _physics_process(delta: float):
+	if Input.is_action_pressed(\"ui_right\"):
+		position.x+= speed_x*delta
+		right = true
+		
+	elif Input.is_action_pressed(\"ui_left\"):
+			position.x-= speed_x*delta
+			left = true
+	if not is_on_floor():
+		velocity.y+=gravity*delta
+		
+	else:
+		if Input.is_action_pressed(\"ui_up\"):
+			velocity.y = jump_speed
+			jump = true
+		
+	
+	#elif not jump:
+		#right = false
+		#left = false
+	#if is_on_floor():
+		#jump = false
+
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwtm"]
+size = Vector2(15, 24.5)
+
+[sub_resource type="Animation" id="Animation_e3rbw"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_054fk"]
+_data = {
+&"new_animation": SubResource("Animation_e3rbw")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nwtm"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3rbw"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_054fk"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ua2fh"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa6ow"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(384, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ai623"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(480, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wv51"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(576, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg3ab"]
+atlas = ExtResource("1_nxugl")
+region = Rect2(672, 0, 96, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xu55y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nwtm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3rbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_054fk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ua2fh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa6ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ai623")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wv51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sg3ab")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Node2D" type="CharacterBody2D"]
+script = SubResource("GDScript_nxugl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 16)
+shape = SubResource("RectangleShape2D_1nwtm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_054fk")
+}
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 7)
+scale = Vector2(0.6276316, 0.73046875)
+sprite_frames = SubResource("SpriteFrames_xu55y")
+autoplay = "default"
+frame_progress = 0.7945478

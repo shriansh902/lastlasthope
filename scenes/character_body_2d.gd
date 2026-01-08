@@ -13,7 +13,7 @@ var ActiveState = STATE.FALL
 var can_double_jump = true
 var facingDir = 1.0
 
-const  InitialVelocity = 280
+const  InitialVelocity = 150
 const Gravity = 1500
 const JumpVelocity = -500
 const DoubleJumpVelocity = -450
@@ -56,6 +56,9 @@ func start_step_process(ToState : STATE):
 
 		STATE.WALK:
 			can_double_jump = true
+			
+		STATE.SIT:
+			animated_sprite_2d.play("StandToSit")
 
 		STATE.JUMP:
 			animated_sprite_2d.play("jump")
@@ -111,7 +114,16 @@ func current_process(delta: float):
 				start_step_process(STATE.FALL)
 			elif Input.is_action_just_pressed("ui_up"):
 				start_step_process(STATE.JUMP)
+			elif Input.is_action_just_pressed("ui_down"):
+				#animated_sprite_2d.play("StandToSit")
+				start_step_process(STATE.SIT)
 			Movement()
+		STATE.SIT:
+			animated_sprite_2d.play("sitloop")
+			if Input.is_action_just_pressed("ui_up"):
+				start_step_process(STATE.WALK)
+				animated_sprite_2d.play_backwards("StandToSit")
+
 
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y,0 ,Gravity*delta)
@@ -153,7 +165,7 @@ func Movement() -> void:
 		ledge_climb_ray_cast.position.x = input * absf(ledge_climb_ray_cast.position.x)
 		ledge_climb_ray_cast.target_position.x = input * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
-	velocity.x = input * InitialVelocity
+	velocity.x = input * InitialVelocity 
 
 func is_input_toward_facing() -> bool:
 	return signf(Input.get_axis("ui_left", "ui_right")) == facingDir

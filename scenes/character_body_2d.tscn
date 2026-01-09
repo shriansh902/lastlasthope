@@ -1,4 +1,4 @@
-[gd_scene load_steps=151 format=3 uid="uid://b5qcitgtpdkdy"]
+[gd_scene load_steps=159 format=3 uid="uid://b5qcitgtpdkdy"]
 
 [ext_resource type="Script" uid="uid://y6jcqrh0hvfr" path="res://scenes/character_body_2d.gd" id="1_dd465"]
 [ext_resource type="Texture2D" uid="uid://lwkddhke0n5" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Rolling-No-Up.png" id="2_4sjlk"]
@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://bmv0wlxrv6tof" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-hurt.png" id="13_2dyae"]
 [ext_resource type="Texture2D" uid="uid://b1pdg7kb3rc4k" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-wall-stick-movement.png" id="14_2u5n8"]
 [ext_resource type="PackedScene" uid="uid://dyb173mg0tuj0" path="res://scenes/sp_animations.tscn" id="16_inrnk"]
+[ext_resource type="Texture2D" uid="uid://dxgiobiyn6q7v" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Sitting.png" id="17_o6j3l"]
+[ext_resource type="Texture2D" uid="uid://04gxeb5pe4ul" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Slide-Recover.png" id="18_diyyd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1kp85"]
 radius = 6.0
@@ -499,6 +501,30 @@ region = Rect2(384, 0, 96, 64)
 atlas = ExtResource("14_2u5n8")
 region = Rect2(480, 0, 96, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_teyxv"]
+atlas = ExtResource("17_o6j3l")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufs60"]
+atlas = ExtResource("17_o6j3l")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8ak6"]
+atlas = ExtResource("17_o6j3l")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvfxd"]
+atlas = ExtResource("18_diyyd")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abs25"]
+atlas = ExtResource("18_diyyd")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4blw"]
+atlas = ExtResource("18_diyyd")
+region = Rect2(192, 0, 96, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_k3r5w"]
 atlas = ExtResource("5_6ct3r")
 region = Rect2(0, 0, 96, 64)
@@ -974,6 +1000,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_teyxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufs60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8ak6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvfxd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abs25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4blw")
+}],
+"loop": false,
+"name": &"new_animation_7",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_k3r5w")
 }, {
 "duration": 1.0,
@@ -1028,8 +1077,9 @@ shape = SubResource("CapsuleShape2D_1kp85")
 unique_name_in_owner = true
 position = Vector2(-2, -12)
 sprite_frames = SubResource("SpriteFrames_gh552")
-animation = &"sitloop"
-frame_progress = 0.38159475
+animation = &"new_animation_7"
+frame = 5
+frame_progress = 1.0
 
 [node name="coyote" type="Timer" parent="."]
 unique_name_in_owner = true

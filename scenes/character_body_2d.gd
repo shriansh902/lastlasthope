@@ -78,7 +78,7 @@ func start_step_process(ToState : STATE):
 			velocity.y = 0
 			
 		STATE.WALL_CLIMB:
-			animated_sprite_2d.play("new_animation_5")
+			animated_sprite_2d.play("new_animation_7")
 			velocity = Vector2.ZERO
 			global_position.y = ledge_climb_ray_cast.get_collision_point().y
 			can_double_jump = true
@@ -145,13 +145,13 @@ func current_process(delta: float):
 
 		STATE.WALL_CLIMB:
 			if not animated_sprite_2d.is_playing():
-				animated_sprite_2d.play("new_animation_5")
+				animated_sprite_2d.play("new_animation_7")
 				var offset = ledge_climbing_offset()
 				offset.x *= facingDir
 				position += offset
 				start_step_process(STATE.WALK)
 			elif Input.is_action_just_pressed("ui_up"):
-				var progress := inverse_lerp(0, animated_sprite_2d.sprite_frames.get_frame_count("new_animation_5"), animated_sprite_2d.frame)
+				var progress := inverse_lerp(0, animated_sprite_2d.sprite_frames.get_frame_count("new_animation_7"), animated_sprite_2d.frame)
 				var offset := ledge_climbing_offset()
 				offset.x *= facingDir * progress
 				position += offset

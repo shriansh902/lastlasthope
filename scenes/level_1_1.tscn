@@ -1,4 +1,4 @@
-[gd_scene load_steps=102 format=4 uid="uid://422hlbgera7l"]
+[gd_scene load_steps=103 format=4 uid="uid://422hlbgera7l"]
 
 [ext_resource type="Script" uid="uid://dtoxsrb1g42jp" path="res://scenes/level_1_1.gd" id="1_1o4ss"]
 [ext_resource type="Texture2D" uid="uid://dn12p8vxck2wd" path="res://assets/sprites/parallax background/plx-1.png" id="1_y2kk7"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://v05o5qv0rfbn" path="res://scenes/deathzone.tscn" id="6_7a3fn"]
 [ext_resource type="PackedScene" uid="uid://3tsb0nchjt37" path="res://scenes/mc.tscn" id="8_7a3fn"]
 [ext_resource type="Texture2D" uid="uid://rw30bgewi1lm" path="res://assets/sprites/Assets/1_Industrial_Tileset_1C.png" id="8_07qg1"]
+[ext_resource type="PackedScene" uid="uid://fi1ue5kbfjp8" path="res://scenes/advenemy2.tscn" id="11_ahk6k"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7a3fn"]
 polygon = PackedVector2Array(-6, -8, 8, -8, 8, 5, -6, 5)
@@ -1179,5 +1180,8 @@ position = Vector2(3438, -25)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
 position = Vector2(-60, 4)
 shape = SubResource("RectangleShape2D_wg750")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("11_ahk6k")]
+position = Vector2(1481, 25)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

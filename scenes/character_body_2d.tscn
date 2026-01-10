@@ -1,4 +1,4 @@
-[gd_scene load_steps=159 format=3 uid="uid://b5qcitgtpdkdy"]
+[gd_scene load_steps=157 format=3 uid="uid://b5qcitgtpdkdy"]
 
 [ext_resource type="Script" uid="uid://y6jcqrh0hvfr" path="res://scenes/character_body_2d.gd" id="1_dd465"]
 [ext_resource type="Texture2D" uid="uid://lwkddhke0n5" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Rolling-No-Up.png" id="2_4sjlk"]
@@ -517,14 +517,6 @@ region = Rect2(288, 0, 96, 64)
 atlas = ExtResource("18_diyyd")
 region = Rect2(0, 0, 96, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_abs25"]
-atlas = ExtResource("18_diyyd")
-region = Rect2(96, 0, 96, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g4blw"]
-atlas = ExtResource("18_diyyd")
-region = Rect2(192, 0, 96, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_k3r5w"]
 atlas = ExtResource("5_6ct3r")
 region = Rect2(0, 0, 96, 64)
@@ -1010,12 +1002,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xvfxd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_abs25")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g4blw")
 }],
 "loop": false,
 "name": &"new_animation_7",
@@ -1078,7 +1064,7 @@ unique_name_in_owner = true
 position = Vector2(-2, -12)
 sprite_frames = SubResource("SpriteFrames_gh552")
 animation = &"new_animation_7"
-frame = 5
+frame = 3
 frame_progress = 1.0
 
 [node name="coyote" type="Timer" parent="."]

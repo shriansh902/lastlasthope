@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://hafdxomhqj1o"]
+
+[ext_resource type="Texture2D" uid="uid://dikgyxjnqumjl" path="res://assets/sprites/city 2/Gemini_Generated_Image_pdd1bbpdd1bbpdd1-removebg-preview.png" id="1_wtcfe"]
+
+[sub_resource type="Animation" id="Animation_0hol4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GeminiGeneratedImagePdd1Bbpdd1Bbpdd4:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_epypp"]
+resource_name = "alp"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GeminiGeneratedImagePdd1Bbpdd1Bbpdd4:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9666668, 2.966667, 3.1333334, 3.3000002, 3.5000002, 3.7333333, 5.1666665, 6.866667, 9.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.92249924, 0.345176, 0.5902, 1), Color(0.8235294, 0.8666667, 0.8509804, 1), Color(0.3019608, 0, 0.3137255, 1), Color(1, 1, 1, 1), Color(0.3019608, 0, 0.3137255, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.73694444, 0.0005444551, 0.7630354, 1), Color(1.4164544, 1.4164544, 1.4164544, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q6r6c"]
+_data = {
+&"RESET": SubResource("Animation_0hol4"),
+&"alp": SubResource("Animation_epypp")
+}
+
+[sub_resource type="GDScript" id="GDScript_d3we1"]
+script/source = "extends AnimationPlayer
+"
+
+[node name="NamePlateAnim" type="Node2D"]
+z_index = 11
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="GeminiGeneratedImagePdd1Bbpdd1Bbpdd4" type="Sprite2D" parent="."]
+position = Vector2(579, 241)
+scale = Vector2(1.0677563, 1.0131958)
+texture = ExtResource("1_wtcfe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GeminiGeneratedImagePdd1Bbpdd1Bbpdd4"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_q6r6c")
+}
+autoplay = "alp"
+script = SubResource("GDScript_d3we1")

@@ -5,7 +5,7 @@ extends CharacterBody2D
 # ==============================================================================
 # Physics constants
 const GRAVITY = 980.0
-const MOVE_SPEED = 150.0
+const MOVE_SPEED = 100.0
 const JUMP_FORCE = -400.0
 
 # Intelligence ranges (in pixels)

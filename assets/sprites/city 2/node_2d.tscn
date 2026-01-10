@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bfaecha5hf3ie"]
+
+[ext_resource type="Script" uid="uid://b700xbbmpqq44" path="res://assets/city 2/node_2d.gd" id="1_56u8q"]
+[ext_resource type="PackedScene" uid="uid://p2cbdljducxa" path="res://NamePlateAnim.tscn" id="2_i07rv"]
+[ext_resource type="PackedScene" uid="uid://cah3f2hgyrhuu" path="res://bg.tscn" id="3_i07rv"]
+[ext_resource type="PackedScene" uid="uid://cu00d62dbk71u" path="res://butt.tscn" id="4_agyps"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_56u8q")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.1999999999999997
+autostart = true
+
+[node name="bg" parent="." instance=ExtResource("3_i07rv")]
+
+[node name="NamePlateAnim" parent="bg" instance=ExtResource("2_i07rv")]
+z_as_relative = false
+position = Vector2(-63, -116)
+
+[node name="butt" parent="bg" instance=ExtResource("4_agyps")]
+z_index = 6
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

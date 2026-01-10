@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bw7baxn5elqww"]
+
+[ext_resource type="PackedScene" uid="uid://cu00d62dbk71u" path="res://scenes/butt.tscn" id="1_7a4el"]
+[ext_resource type="PackedScene" uid="uid://bkk2hp6u17dhh" path="res://scenes/bg.tscn" id="2_kwhh3"]
+[ext_resource type="PackedScene" uid="uid://hafdxomhqj1o" path="res://scenes/NamePlateAnim.tscn" id="3_4sclt"]
+
+[node name="MainScreen" type="Node2D"]
+
+[node name="NamePlateAnim" parent="." instance=ExtResource("3_4sclt")]
+position = Vector2(0, -80)
+
+[node name="buttons" parent="." instance=ExtResource("1_7a4el")]
+z_index = 7
+
+[node name="bg" parent="." instance=ExtResource("2_kwhh3")]
+z_index = 1

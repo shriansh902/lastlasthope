@@ -639,7 +639,7 @@ script = ExtResource("1_j1n7e")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_goaa7")
-animation = &"combo_1"
+animation = &"new_animation"
 autoplay = "Idle"
 
 [node name="StandingBox" type="CollisionShape2D" parent="."]

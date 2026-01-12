@@ -147,7 +147,7 @@ _data = {
 libraries = {
 &"": SubResource("AnimationLibrary_gu4f6")
 }
-autoplay = "bg"
+autoplay = "RESET"
 
 [node name="1" type="Sprite2D" parent="."]
 position = Vector2(586.3749, 388.6875)

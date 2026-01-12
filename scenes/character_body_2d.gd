@@ -17,7 +17,13 @@ var is_hurt = false
 enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ATTACK}
 var ActiveState = STATE.FALL
 var can_double_jump = true
+var can_heal = true
 var facingDir = 1.0
+
+var LvNo = 1
+
+
+var fff = false
 
 const  InitialVelocity = 150
 const Gravity = 1500
@@ -30,8 +36,9 @@ const LEDGE_JUMP_VELOCITY := -500.0
 var UnlockDoubleJump = true
 var UnlockGlide = false
 
+var UnlockInvisibility = true
+
 var UnlockEnvironmentPhasing = false
-var UnlockInvisibility = false
 var UnlockPulseHorizontal = false
 var UnlockPulseCircular = false
 var UnlockHealing = false
@@ -43,6 +50,10 @@ var UnlockStunSlow = false
 func _physics_process(delta: float) -> void:
 	current_process(delta)
 	$Label.text = "State: %s" % [STATE.keys()[ActiveState]]
+	if Input.is_action_just_pressed("Heal") and can_heal == true:
+		$sp_animations.play("sphere3*")
+		healing_timer.start()
+		can_heal = false
 	move_and_slide()
 	if is_hurt:
 		move_and_slide()
@@ -104,23 +115,27 @@ func start_step_process(ToState : STATE):
 	match ActiveState:
 		STATE.FALL:
 			#if previous != STATE.DOUBLE_JUMP:
-			animated_sprite_2d.play("fall")
+			animated_sprite_2d.play("%d_Fall" % LvNo)
 			if previous == STATE.WALK:
 				coyote.start()
 
 		STATE.WALK:
 			can_double_jump = true
+			$CollisionShape2D/collisionchanger.play("RESET")
 			
 		STATE.SIT:
-			animated_sprite_2d.play("StandToSit")
+			animated_sprite_2d.play("%d_StandToSit" % LvNo)
+			velocity.x = 0
+			velocity.y = 0
 
 		STATE.JUMP:
-			animated_sprite_2d.play("jump")
+			$CollisionShape2D/collisionchanger.play("RESET")
+			animated_sprite_2d.play("%d_Jump" % LvNo)
 			velocity.y = JumpVelocity
 			coyote.stop()
 			
 		STATE.DOUBLE_JUMP:
-			animated_sprite_2d.play("doublejump")
+			animated_sprite_2d.play("%d_Roll" % LvNo)
 			velocity.y = DoubleJumpVelocity
 			can_double_jump = false
 			
@@ -128,18 +143,30 @@ func start_step_process(ToState : STATE):
 			if cooldown_glide.time_left > 0:
 				ActiveState = previous
 				return
-			animated_sprite_2d.play("new_animation")
+			animated_sprite_2d.play("%d_Roll" % LvNo)
 			velocity.y = 0
 			
 		STATE.WALL_CLIMB:
-			animated_sprite_2d.play("new_animation_7")
+			animated_sprite_2d.play("%d_WallClimb" % LvNo)
 			velocity = Vector2.ZERO
 			global_position.y = ledge_climb_ray_cast.get_collision_point().y
 			can_double_jump = true
 			
 		STATE.WALL_JUMP:
-			animated_sprite_2d.play("jump")
+			animated_sprite_2d.play("%d_Jump" % LvNo)
 			velocity.y = LEDGE_JUMP_VELOCITY
+		
+		STATE.ROLL:
+			$CollisionShape2D/collisionchanger.play("new_animation")
+			
+		STATE.INVISIBLE:
+			animated_sprite_2d.play("%d_Invis" % LvNo )
+			invisibility_timer.start()
+			velocity.x = 0
+			velocity.y = 0
+			
+		STATE.InvisToNormal:
+			animated_sprite_2d.play_backwards("%d_Invis" % LvNo)
 			
 func current_process(delta: float):
 	match ActiveState:
@@ -148,7 +175,7 @@ func current_process(delta: float):
 			Movement()
 			if is_on_floor():
 				start_step_process(STATE.WALK)
-			elif Input.is_action_just_pressed("ui_up"):
+			elif Input.is_action_just_pressed("Jump"):
 				if coyote.time_left > 0:
 					start_step_process(STATE.JUMP)
 				elif can_double_jump :
@@ -160,28 +187,37 @@ func current_process(delta: float):
 				start_step_process(STATE.WALL_CLIMB)
 
 		STATE.WALK:
-			if Input.get_axis("ui_left","ui_right"):
-				animated_sprite_2d.play("run")
+			
+			if Input.get_axis("Left","Right"):
+				animated_sprite_2d.play("%d_Run" % LvNo)
 			else:
-				animated_sprite_2d.play("idle2n")
+				animated_sprite_2d.play("%d_Idle" % LvNo)
 			if not is_on_floor():
 				start_step_process(STATE.FALL)
-			elif Input.is_action_just_pressed("ui_up"):
+			elif Input.is_action_just_pressed("Jump"):
 				start_step_process(STATE.JUMP)
-			elif Input.is_action_just_pressed("ui_down"):
-				#animated_sprite_2d.play("StandToSit")
+			elif Input.is_action_just_pressed("Down"):
+				animated_sprite_2d.play("%d_StandToSit" % LvNo)
 				start_step_process(STATE.SIT)
+			elif Input.is_action_just_pressed("roll"):
+				start_step_process(STATE.ROLL)
+			elif Input.is_action_just_pressed("Attack"):
+				pass
+				#start_step_process(STATE.ATTACK1) 
+			elif Input.is_action_just_pressed("invisible"):
+				if UnlockInvisibility == true:
+					start_step_process(STATE.INVISIBLE)
 			Movement()
+			
 		STATE.SIT:
-			animated_sprite_2d.play("sitloop")
-			if Input.is_action_just_pressed("ui_up"):
+			animated_sprite_2d.play("%d_SitLoop" % LvNo)
+			if Input.is_action_just_pressed("Up"):
+				animated_sprite_2d.play_backwards("%d_StandToSit" % LvNo)
 				start_step_process(STATE.WALK)
-				animated_sprite_2d.play_backwards("StandToSit")
-
-
+			
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y,0 ,Gravity*delta)
-			if Input.is_action_just_released("ui_up") or velocity.y >= 0:
+			if Input.is_action_just_released("Up") or velocity.y >= 0:
 				velocity.y = 0
 				start_step_process(STATE.FALL)
 			Movement()
@@ -191,7 +227,7 @@ func current_process(delta: float):
 			Movement()
 			if is_on_floor():
 				start_step_process(STATE.WALK)
-			elif Input.is_action_just_released("ui_up"):
+			elif Input.is_action_just_released("Up"):
 				cooldown_glide.start()
 				start_step_process(STATE.FALL)
 			elif is_input_toward_facing() and is_ledge() and is_space():
@@ -199,13 +235,13 @@ func current_process(delta: float):
 
 		STATE.WALL_CLIMB:
 			if not animated_sprite_2d.is_playing():
-				animated_sprite_2d.play("new_animation_7")
+				animated_sprite_2d.play("%d_WallClimb" % LvNo)
 				var offset = ledge_climbing_offset()
 				offset.x *= facingDir
 				position += offset
 				start_step_process(STATE.WALK)
-			elif Input.is_action_just_pressed("ui_up"):
-				var progress := inverse_lerp(0, animated_sprite_2d.sprite_frames.get_frame_count("new_animation_7"), animated_sprite_2d.frame)
+			elif Input.is_action_just_pressed("Jump"):
+				var progress := inverse_lerp(0, animated_sprite_2d.sprite_frames.get_frame_count("%d_WallClimb" % LvNo), animated_sprite_2d.frame)
 				var offset := ledge_climbing_offset()
 				offset.x *= facingDir * progress
 				position += offset
@@ -214,7 +250,7 @@ func current_process(delta: float):
 			animated_sprite_2d.play("%d_AttackMain")
 
 func Movement() -> void:
-	var input = signf(Input.get_axis("ui_left","ui_right"))
+	var input = signf(Input.get_axis("Left","Right"))
 	if input:
 		animated_sprite_2d.flip_h = input < 0
 		facingDir = input
@@ -222,24 +258,27 @@ func Movement() -> void:
 		ledge_climb_ray_cast.target_position.x = input * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
 	velocity.x = input * InitialVelocity 
-
 func is_input_toward_facing() -> bool:
-	return signf(Input.get_axis("ui_left", "ui_right")) == facingDir
-
+	return signf(Input.get_axis("Left", "Right")) == facingDir
 func is_ledge() -> bool:
 	return is_on_wall_only() and \
 	ledge_climb_ray_cast.is_colliding() and \
 	ledge_climb_ray_cast.get_collision_normal().is_equal_approx(Vector2.UP)
-	
 func is_space() -> bool:
 	ledge_space_ray_cast.global_position = ledge_climb_ray_cast.get_collision_point()
 	ledge_space_ray_cast.force_raycast_update()
 	return not ledge_space_ray_cast.is_colliding()
-
 func ledge_climbing_offset() -> Vector2:
-	var shape := collision_shape_2d.shape
-	if shape is CapsuleShape2D:
-		return Vector2(shape.radius * 2.0, -shape.height * 0.5)
-	if shape is RectangleShape2D:
-		return Vector2(shape.size.x, -shape.size.y * 0.5)
-	return Vector2.ZERO
+		var shape := collision_shape_2d.shape
+		if shape is CapsuleShape2D:
+			return Vector2(shape.radius * 2.0, -shape.height * 0.5)
+		if shape is RectangleShape2D:
+			return Vector2(shape.size.x, -shape.size.y * 0.5)
+		return Vector2.ZERO
+
+func _on_invisibility_timer_timeout() -> void:
+	start_step_process(STATE.InvisToNormal)
+
+
+func _on_healing_timer_timeout() -> void:
+	can_heal = true

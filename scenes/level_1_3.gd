@@ -1,0 +1,17 @@
+extends Node2D
+
+@onready var splash_particles = $SplashParticles
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	# Check if the object entering is the player (adjust name as needed)
+	if body.name == "Player" or body is CharacterBody2D:
+		trigger_splash(body.global_position.x)
+
+func trigger_splash(x_pos: float) -> void:
+	# 1. Move the particles to where the player hit the water
+	# We keep the Y position at the water surface level
+	$Splashing/SplashParticles.global_position.x = x_pos
+	
+	# 2. Start the animation
+	$Splashing/SplashParticles.restart() 
+	$Splashing/SplashParticles.emitting = true

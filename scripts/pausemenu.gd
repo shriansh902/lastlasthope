@@ -46,8 +46,9 @@ func _on_quit_mouse_entered() -> void:
 
 
 func _on_menu_mouse_entered() -> void:
-	pass # Replace with function body.
+	pass
+	
 
 
 func _on_menu_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://scenes/main_screen.tscn")

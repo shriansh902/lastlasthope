@@ -1,8 +1,8 @@
 [gd_scene load_steps=20 format=3 uid="uid://ceaes0if7fwsr"]
 
-[ext_resource type="Shader" uid="uid://cny76fn6in6fp" path="res://assets/Scripts/pausemenu.gdshader" id="1_s07g4"]
-[ext_resource type="Script" uid="uid://bok8nh34k8mpf" path="res://assets/Scripts/pausemenu.gd" id="1_yi01j"]
-[ext_resource type="Texture2D" uid="uid://cmmxcsgreecex" path="res://assets/sprites/Pause Menu/WhatsApp Image 2025-12-28 at 7.15.56 PM.jpeg" id="3_7ij3c"]
+[ext_resource type="Shader" uid="uid://dpm48ajoobkqy" path="res://scripts/pausemenu.gdshader" id="1_s07g4"]
+[ext_resource type="Script" uid="uid://c24gumd7ghia3" path="res://scripts/pausemenu.gd" id="1_yi01j"]
+[ext_resource type="Texture2D" uid="uid://cvv3uqtetu0ou" path="res://assets/sprites/men.png" id="3_7ij3c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5wqmm"]
 shader = ExtResource("1_s07g4")

@@ -1,8 +1,8 @@
 [gd_scene load_steps=217 format=3 uid="uid://dyb173mg0tuj0"]
 
-[ext_resource type="Texture2D" uid="uid://cjtffct0h2tia" path="res://sprites/Assets/01.png" id="1_3jkjg"]
-[ext_resource type="Texture2D" uid="uid://c36h573ah5j0f" path="res://sprites/Assets/00.png" id="2_oq2r2"]
-[ext_resource type="Texture2D" uid="uid://dap4mnwcfpeg2" path="res://sprites/Assets/1761.png" id="3_b3n3x"]
+[ext_resource type="Texture2D" uid="uid://cjtffct0h2tia" path="res://assets/sprites/Assets/01.png" id="1_3jkjg"]
+[ext_resource type="Texture2D" uid="uid://c36h573ah5j0f" path="res://assets/sprites/Assets/00.png" id="2_oq2r2"]
+[ext_resource type="Texture2D" uid="uid://dap4mnwcfpeg2" path="res://assets/sprites/Assets/1761.png" id="3_b3n3x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3eowr"]
 atlas = ExtResource("1_3jkjg")
@@ -1243,6 +1243,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0yx3g")
+}, {
+"duration": 1.0,
+"texture": null
 }],
 "loop": false,
 "name": &"sphere3*",
@@ -1553,4 +1556,4 @@ animations = [{
 
 [node name="sp_animations" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_wifjv")
-animation = &"blade1"
+animation = &"sphere3*"

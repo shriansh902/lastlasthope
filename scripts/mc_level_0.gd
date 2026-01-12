@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # --- MOVEMENT SETTINGS ---
-const SPEED = 130.0
+const SPEED = 30.0
 const JUMP_VELOCITY = -600.0
 
 # --- DASH/ROLL SETTINGS ---

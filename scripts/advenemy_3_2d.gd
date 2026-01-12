@@ -28,8 +28,8 @@ var is_dying = false
 @onready var wall_checker = $WallChecker
 @onready var floor_checker = $FloorChecker
 
-@onready var attack_hitbox_1 = $AttackHitbox   # Scratch Hitbox
-@onready var attack_hitbox_2 = $AttackHitbox2  # Bite Hitbox
+@onready var attack_hitbox_1 = $"Tail whip"   # Scratch Hitbox
+@onready var attack_hitbox_2 = $Grunch  # Bite Hitbox
 @onready var player = null 
 
 func _ready():

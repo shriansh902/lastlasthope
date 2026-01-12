@@ -531,18 +531,18 @@ target_position = Vector2(20, 0)
 position = Vector2(38, 38)
 target_position = Vector2(0, 20)
 
-[node name="AttackHitbox" type="Area2D" parent="."]
+[node name="Tail whip" type="Area2D" parent="."]
 
-[node name="CollisionShape2D1" type="CollisionShape2D" parent="AttackHitbox"]
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Tail whip"]
 position = Vector2(73, 13)
 shape = SubResource("RectangleShape2D_kw4dl")
 disabled = true
 
-[node name="AttackHitbox2" type="Area2D" parent="."]
+[node name="Grunch" type="Area2D" parent="."]
 
-[node name="CollisionShape2D1" type="CollisionShape2D" parent="AttackHitbox2"]
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Grunch"]
 position = Vector2(87, 20)
 shape = SubResource("RectangleShape2D_kw4dl")
 disabled = true
 
-[connection signal="body_entered" from="AttackHitbox2" to="." method="_on_attack_hitbox_2_body_entered"]
+[connection signal="body_entered" from="Grunch" to="." method="_on_attack_hitbox_2_body_entered"]

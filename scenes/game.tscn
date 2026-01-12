@@ -1,4 +1,4 @@
-[gd_scene load_steps=390 format=4 uid="uid://dcd3a1kgpaodk"]
+[gd_scene load_steps=391 format=4 uid="uid://dcd3a1kgpaodk"]
 
 [ext_resource type="Script" uid="uid://dri33ujkgnvhg" path="res://scripts/level0.gd" id="1_eky20"]
 [ext_resource type="Texture2D" uid="uid://bi1b6qrhm5yxd" path="res://assets/sprites/scifi/32x32/scifi_boxes_1a1a.png" id="1_p4npv"]
@@ -113,6 +113,7 @@
 [ext_resource type="PackedScene" uid="uid://cg0n3x0wikm1i" path="res://scenes/boss0.tscn" id="109_473mq"]
 [ext_resource type="PackedScene" uid="uid://bklphi6i6b4df" path="res://scenes/basicenemy1.tscn" id="111_2tvof"]
 [ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="112_fsry6"]
+[ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="114_o3ulk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7fux8"]
 texture = ExtResource("1_p4npv")
@@ -18969,10 +18970,6 @@ player = NodePath("../Player")
 [node name="Player" parent="." instance=ExtResource("1_uwrxv")]
 position = Vector2(158, -15)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2(2.590088, -30.160034)
-zoom = Vector2(2, 2)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_pf1dq")
 
@@ -19012,3 +19009,10 @@ layout_mode = 0
 offset_top = 28.0
 offset_right = 65.0
 offset_bottom = 55.0
+
+[node name="CharacterBody2D5" parent="." instance=ExtResource("114_o3ulk")]
+position = Vector2(234, -35)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D5"]
+position = Vector2(-73.40991, -10.160034)
+zoom = Vector2(2, 2)

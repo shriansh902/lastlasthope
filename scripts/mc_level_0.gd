@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # --- MOVEMENT SETTINGS ---
 const SPEED = 130.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -600.0
 
 # --- DASH/ROLL SETTINGS ---
 const DASH_SPEED = 400.0
@@ -12,7 +12,7 @@ var is_dashing = false
 var can_dash = true
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-
+var is_hurt = false
 # --- NODES ---
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var standing_box = $StandingBox
@@ -21,6 +21,12 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var crouching_box = $CrouchingBox 
 
 func _physics_process(delta):
+	if not is_on_floor():
+		velocity.y += gravity * delta
+	
+	if is_hurt:
+		move_and_slide()
+		return
 	
 	# =================================================
 	# 1. ACTION LOCK
@@ -32,7 +38,7 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("dash") and can_dash:
 		start_dash_or_roll()
 		return
-
+	
 	# =================================================
 	# 2. GRAVITY & JUMP
 	# =================================================
@@ -169,18 +175,31 @@ func _process(delta):
 		stamina_changed.emit(current_stamina)
 
 # 4. TAKING DAMAGE
-func take_damage(amount):
-	current_health -= amount
+func take_damage(amount, attacker_pos = Vector2.ZERO, force = 0.0):
+	# 1. God Mode Check
+	if is_hurt: return
 	
-	# Notify the UI
+	current_health -= amount
 	health_changed.emit(current_health)
-	print("Player Health: ", current_health)
-	modulate = Color.RED
-	await get_tree().create_timer(0.1).timeout
-	modulate = Color.WHITE
+	
+	# 2. DEATH CHECK
 	if current_health <= 0:
 		die()
-
+		return  # <--- ADD THIS! Stop running code on a dead body.
+	
+	# 3. Knockback
+	if force > 0:
+		var dir = global_position.direction_to(attacker_pos).x
+		if dir > 0: velocity.x = -force
+		else: velocity.x = force
+		velocity.y = -300
+	
+	# 4. Invincibility (This caused the crash!)
+	is_hurt = true
+	modulate = Color.RED
+	await get_tree().create_timer(0.5).timeout
+	is_hurt = false
+	modulate = Color.WHITE
 # 5. USING STAMINA (Call this when attacking/dashing)
 func use_stamina(amount):
 	if current_stamina >= amount:

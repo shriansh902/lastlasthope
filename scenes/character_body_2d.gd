@@ -6,15 +6,11 @@ extends CharacterBody2D
 @onready var ledge_climb_ray_cast: RayCast2D = %LedgeClimbRayCast
 @onready var ledge_space_ray_cast: RayCast2D = %LedgeSpaceRayCast
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
-@onready var crouching_box = $CrouchingBox 
-@onready var jumping_box = $JumpingBox
-const DASH_SPEED = 400.0
-const DASH_DURATION = 0.5
-const DASH_COOLDOWN = 2.0
-var is_dashing = false
-var can_dash = true
-var is_hurt = false
-enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ATTACK}
+@onready var invisibility_timer: Timer = %"Invisibility timer"
+@onready var healing_timer: Timer = %"Healing timer"
+
+
+enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing}
 var ActiveState = STATE.FALL
 var can_double_jump = true
 var can_heal = true
@@ -46,6 +42,9 @@ var UnlockElementInfusion = false
 var UnlockClone = false
 var UnlockStunSlow = false
 
+func _ready() -> void:
+	start_step_process(ActiveState)
+	ledge_climb_ray_cast.add_exception(self)
 
 func _physics_process(delta: float) -> void:
 	current_process(delta)
@@ -55,58 +54,7 @@ func _physics_process(delta: float) -> void:
 		healing_timer.start()
 		can_heal = false
 	move_and_slide()
-	if is_hurt:
-		move_and_slide()
-		return
-	if is_dashing:
-		move_and_slide()
-		return
-	if Input.is_action_just_pressed("dash") and can_dash:
-		start_dash_or_roll()
-		return
-func start_dash_or_roll():
-	is_dashing = true
-	can_dash = false
-	
-	# Check for Roll Input (On Floor + Holding Down)
-	var is_rolling = is_on_floor() and Input.is_action_pressed("move_down")
-	
-	# Calculate Direction
-	var move_dir = Input.get_axis("move_left", "move_right")
-	
-	if move_dir != 0:
-		velocity.x = move_dir * DASH_SPEED
-	else:
-		if animated_sprite_2d.flip_h:
-			velocity.x = -DASH_SPEED
-		else:
-			velocity.x = DASH_SPEED
-			
-	velocity.y = 0 
-	if is_rolling:
-		animated_sprite_2d.play("Roll")
-		
-		# ROLL MODE: Enable ONLY CrouchingBox
-		collision_shape_2d.set_deferred("disabled", true)
-		jumping_box.set_deferred("disabled", true)
-		crouching_box.set_deferred("disabled", false)
-		
-	else:
-		animated_sprite_2d.play("Dash")
-		
-		# DASH MODE: Enable StandingBox (Normal hitbox)
-		jumping_box.set_deferred("disabled", true)
-		crouching_box.set_deferred("disabled", true)
-		collision_shape_2d.set_deferred("disabled", false)
-	# ---------------------------------------------------------
 
-	await get_tree().create_timer(DASH_DURATION).timeout
-	
-	is_dashing = false
-	velocity.x = 0
-	
-	await get_tree().create_timer(DASH_COOLDOWN).timeout
-	can_dash = true
 
 func start_step_process(ToState : STATE):
 	var previous = ActiveState
@@ -246,9 +194,38 @@ func current_process(delta: float):
 				offset.x *= facingDir * progress
 				position += offset
 				start_step_process(STATE.WALL_JUMP)
-		STATE.ATTACK:
-			animated_sprite_2d.play("%d_AttackMain")
-
+		
+		STATE.ROLL:
+			animated_sprite_2d.play("%d_Roll" % LvNo)
+			velocity.y = move_toward(velocity.y , InitialVelocity, delta * Gravity)
+			Movement()
+			if Input.is_action_just_pressed("roll"):
+				start_step_process(STATE.WALK)
+			elif Input.is_action_just_pressed("Jump"): 
+				start_step_process(STATE.JUMP)
+			elif Input.is_action_just_pressed("Up"):
+				start_step_process(STATE.WALK)
+			elif Input.is_action_just_pressed("Down"):
+				animated_sprite_2d.play("%d_StandToSit" % LvNo)
+				await animated_sprite_2d.animation_finished
+				start_step_process(STATE.SIT)
+				
+		STATE.ATTACK1:
+			animated_sprite_2d.play("%d_AttackMain" % LvNo)
+			$Timer.start()
+			Movement()
+			if fff == true:
+				start_step_process(STATE.WALK)
+				
+		STATE.INVISIBLE:
+			if Input.is_action_just_pressed("Heal"):
+				if UnlockHealing == true:
+					$sp_animations.play("sphere3*")
+					
+		STATE.InvisToNormal:
+			if Input.is_action_just_pressed("Left") or Input.is_action_just_pressed("Right"):
+				start_step_process(STATE.WALK)
+			
 func Movement() -> void:
 	var input = signf(Input.get_axis("Left","Right"))
 	if input:

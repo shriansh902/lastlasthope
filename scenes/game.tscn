@@ -1,4 +1,4 @@
-[gd_scene load_steps=390 format=4 uid="uid://dcd3a1kgpaodk"]
+[gd_scene load_steps=389 format=4 uid="uid://dcd3a1kgpaodk"]
 
 [ext_resource type="Script" uid="uid://dri33ujkgnvhg" path="res://scripts/level0.gd" id="1_eky20"]
 [ext_resource type="Texture2D" uid="uid://bi1b6qrhm5yxd" path="res://assets/sprites/scifi/32x32/scifi_boxes_1a1a.png" id="1_p4npv"]
@@ -64,22 +64,22 @@
 [ext_resource type="Texture2D" uid="uid://cd6pi5gp8tfdg" path="res://assets/sprites/scifi/scifi_9a1a.png" id="59_uh8v6"]
 [ext_resource type="Texture2D" uid="uid://ceexpl3s86lwi" path="res://assets/sprites/scifi/scifi_9a2a.png" id="60_1fd0d"]
 [ext_resource type="Texture2D" uid="uid://c0mr7xbnah10l" path="res://assets/sprites/scifi/scifi_9a3a.png" id="61_0mjh4"]
-[ext_resource type="Texture2D" uid="uid://v7ys1tqx211s" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/3.png" id="62_8tghg"]
+[ext_resource type="Texture2D" uid="uid://v7ys1tqx211s" path="res://assets/sprites/city 2/3.png" id="62_8tghg"]
 [ext_resource type="Texture2D" uid="uid://kssxch4h04nl" path="res://assets/sprites/scifi/32x32/scifi_boxes_3a1a.png" id="62_bkxpl"]
 [ext_resource type="Texture2D" uid="uid://cg5e2i727kjv8" path="res://assets/sprites/Gemini_Generated_Image_3sh5fi3sh5fi3sh5.png" id="63_xjcjm"]
 [ext_resource type="Texture2D" uid="uid://ewk8c5d61xav" path="res://assets/sprites/scifi/32x32/scifi_boxes_3b1a.png" id="63_y2jf0"]
-[ext_resource type="Texture2D" uid="uid://btqkfrtplhjie" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/4.png" id="64_473mq"]
+[ext_resource type="Texture2D" uid="uid://btqkfrtplhjie" path="res://assets/sprites/city 2/4.png" id="64_473mq"]
 [ext_resource type="Texture2D" uid="uid://dxm3b7qv36hlo" path="res://assets/sprites/scifi/32x32/scifi_boxes_3c1a.png" id="64_g33qm"]
 [ext_resource type="Texture2D" uid="uid://mkf5qsugodq6" path="res://assets/sprites/scifi/32x32/scifi_boxes_3d1a.png" id="65_hy75c"]
-[ext_resource type="Texture2D" uid="uid://cuewg2i88p8vr" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/5.png" id="66_1va0p"]
+[ext_resource type="Texture2D" uid="uid://cuewg2i88p8vr" path="res://assets/sprites/city 2/5.png" id="66_1va0p"]
 [ext_resource type="Texture2D" uid="uid://bnavhhy6w115i" path="res://assets/sprites/scifi/32x32/scifi_boxes_1c1a.png" id="66_vaoao"]
-[ext_resource type="Texture2D" uid="uid://pq0uq436cker" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/6.png" id="67_2tvof"]
+[ext_resource type="Texture2D" uid="uid://pq0uq436cker" path="res://assets/sprites/city 2/6.png" id="67_2tvof"]
 [ext_resource type="Texture2D" uid="uid://sirntth4bush" path="res://assets/sprites/scifi/32x32/scifi_boxes_4a1a.png" id="67_uaaia"]
-[ext_resource type="Texture2D" uid="uid://7ph0iqxsm2vq" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/7.png" id="68_fsry6"]
+[ext_resource type="Texture2D" uid="uid://7ph0iqxsm2vq" path="res://assets/sprites/city 2/7.png" id="68_fsry6"]
 [ext_resource type="Texture2D" uid="uid://p567emoryrxw" path="res://assets/sprites/scifi/32x32/scifi_boxes_4b1a.png" id="68_x1ulb"]
 [ext_resource type="Texture2D" uid="uid://y0ywbe6vhi64" path="res://assets/sprites/scifi/32x32/scifi_boxes_4c1a.png" id="69_k4q15"]
 [ext_resource type="Texture2D" uid="uid://bw2ux727vw21s" path="res://assets/sprites/scifi/32x32/scifi_boxes_4d1a.png" id="70_7bpt6"]
-[ext_resource type="Texture2D" uid="uid://cumj4tt85wx6l" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/10.png" id="70_eky20"]
+[ext_resource type="Texture2D" uid="uid://cumj4tt85wx6l" path="res://assets/sprites/city 2/10.png" id="70_eky20"]
 [ext_resource type="Texture2D" uid="uid://b2i7fxox8e711" path="res://assets/sprites/scifi/32x32/scifi_boxes_5a1a.png" id="71_rowo6"]
 [ext_resource type="Texture2D" uid="uid://dv03opoyfyg0w" path="res://assets/sprites/scifi/32x32/scifi_boxes_5b1a.png" id="72_max3w"]
 [ext_resource type="Texture2D" uid="uid://bx150oyxnac6i" path="res://assets/sprites/scifi/32x32/scifi_boxes_5c1a.png" id="73_nmeq6"]
@@ -106,17 +106,12 @@
 [ext_resource type="Texture2D" uid="uid://cfb1etmpw4e2i" path="res://assets/sprites/stasis.png" id="95_tc8uq"]
 [ext_resource type="Texture2D" uid="uid://dyvilrh71yyn7" path="res://assets/sprites/scifi/32x32/stasis.png" id="97_xbifu"]
 [ext_resource type="Texture2D" uid="uid://ctijt0ebho3e0" path="res://assets/sprites/scifi/32x32/stasis2-1.png" id="98_gdf8r"]
-[ext_resource type="Texture2D" uid="uid://dk2hqkbrogf0l" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/1.png" id="104_o3ulk"]
-[ext_resource type="Texture2D" uid="uid://csqss0hxddphf" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/2.png" id="105_ghitk"]
+[ext_resource type="Texture2D" uid="uid://dk2hqkbrogf0l" path="res://assets/sprites/city 2/1.png" id="104_o3ulk"]
+[ext_resource type="Texture2D" uid="uid://csqss0hxddphf" path="res://assets/sprites/city 2/2.png" id="105_ghitk"]
 [ext_resource type="Script" uid="uid://ds0ds5faq566l" path="res://scripts/background_layer.gd" id="106_1va0p"]
 [ext_resource type="Texture2D" uid="uid://3mlbu5s7ml7u" path="res://assets/sprites/scifi/scifi_4b1a-1.png" id="107_rundi"]
 [ext_resource type="PackedScene" uid="uid://cg0n3x0wikm1i" path="res://scenes/boss0.tscn" id="109_473mq"]
 [ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="112_fsry6"]
-<<<<<<< HEAD
-[ext_resource type="PackedScene" uid="uid://dq45fj1me7jcy" path="res://scenes/advenemy3_2d.tscn" id="113_eky20"]
-=======
-[ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="114_o3ulk"]
->>>>>>> 2f7a8ee4e04d8008cf9caf628f3a09c3a93ff5ae
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7fux8"]
 texture = ExtResource("1_p4npv")
@@ -18971,7 +18966,11 @@ position = Vector2(-839, -905)
 player = NodePath("../Player")
 
 [node name="Player" parent="." instance=ExtResource("1_uwrxv")]
-position = Vector2(578.32104, -325.82004)
+position = Vector2(158, -15)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(2.590088, -30.160034)
+zoom = Vector2(2, 2)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_pf1dq")
@@ -19003,15 +19002,3 @@ layout_mode = 0
 offset_top = 28.0
 offset_right = 65.0
 offset_bottom = 55.0
-
-<<<<<<< HEAD
-[node name="CharacterBody2D2" parent="." instance=ExtResource("113_eky20")]
-position = Vector2(216, -326)
-=======
-[node name="CharacterBody2D5" parent="." instance=ExtResource("114_o3ulk")]
-position = Vector2(234, -35)
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D5"]
-position = Vector2(-73.40991, -10.160034)
-zoom = Vector2(2, 2)
->>>>>>> 2f7a8ee4e04d8008cf9caf628f3a09c3a93ff5ae

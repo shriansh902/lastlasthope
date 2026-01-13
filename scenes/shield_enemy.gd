@@ -212,3 +212,10 @@ func face_direction(dir):
 		sprite.flip_h = true
 		wall_checker.scale.x = -1
 		floor_checker.position.x = -20
+
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if body.name == "Player": # Or body.is_in_group("Player")
+		if body.has_method("take_damage"):
+		   # Deal 10 damage, pass enemy position for knockback calculation
+			body.take_damage(20, global_position) 

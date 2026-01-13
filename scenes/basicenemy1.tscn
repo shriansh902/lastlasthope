@@ -376,8 +376,7 @@ script = ExtResource("1_gkg7m")
 sprite_frames = SubResource("SpriteFrames_e8cd0")
 animation = &"Attack3"
 autoplay = "Idle"
-frame = 1
-frame_progress = 0.55055344
+frame_progress = 0.7038487
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1.5, 15)
@@ -392,6 +391,7 @@ target_position = Vector2(0, 20)
 [node name="AttackHitbox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="AttackHitbox"]
-position = Vector2(15, 15)
+position = Vector2(30, 12)
 shape = SubResource("RectangleShape2D_gkg7m")
-disabled = true
+
+[connection signal="body_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_body_entered"]

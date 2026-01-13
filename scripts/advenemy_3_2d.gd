@@ -28,7 +28,7 @@ var is_dying = false
 @onready var wall_checker = $WallChecker
 @onready var floor_checker = $FloorChecker
 
-@onready var attack_hitbox_1 = $"Tail whip"   # Scratch Hitbox
+@onready var attack_hitbox_1 = $Tailwhip  # Scratch Hitbox
 @onready var attack_hitbox_2 = $Grunch  # Bite Hitbox
 @onready var player = null 
 
@@ -129,12 +129,37 @@ func decide_attack():
 
 func start_scratch_attack():
 	play_anim("Attack1")
-	
 	await get_tree().create_timer(0.3).timeout
 	
+	# 1. Turn on
 	attack_hitbox_1.monitoring = true
+	
+	# 2. DEBUG: Print the settings to the console
+	print("--- DEBUG TAIL WHIP ---")
+	print("Hitbox Name: ", attack_hitbox_1.name)
+	print("Monitoring On? ", attack_hitbox_1.monitoring)
+	print("Collision Mask (What layers it sees): ", attack_hitbox_1.collision_mask)
+	print("Position: ", attack_hitbox_1.global_position)
+	print("Bodies inside before wait: ", attack_hitbox_1.get_overlapping_bodies().size())
+	
+	# 3. Wait for Physics
+	await get_tree().physics_frame
+	
+	# 4. Check again
+	var bodies = attack_hitbox_1.get_overlapping_bodies()
+	print("Bodies inside AFTER wait: ", bodies.size())
+	
+	if bodies.size() > 0:
+		for body in bodies:
+			print("Found: ", body.name)
+			_on_attack_hitbox_1_body_entered(body)
+	else:
+		print("!!! HITBOX IS EMPTY !!!")
+		
+	# Cleanup
 	await get_tree().create_timer(0.2).timeout
 	attack_hitbox_1.monitoring = false
+	print("--- END DEBUG ---")
 	
 	await get_tree().create_timer(0.5).timeout
 	return_to_chase()
@@ -168,7 +193,7 @@ func start_heavy_bite():
 		if distance < 100.0:
 			print(">>> MATH SAYS HIT! Applying Damage.")
 			if player.has_method("take_damage"):
-				player.take_damage(DAMAGE_ATK_2, global_position, KNOCKBACK_FORCE)
+				player.take_damage(DAMAGE_ATK_2, global_position)
 	
 	# -----------------------------------------------
 	if get_tree() == null: 
@@ -186,9 +211,12 @@ func return_to_chase():
 # ==============================================================================
 
 # SIGNAL 1: Scratch (Standard Damage)
-func _on_attack_hitbox_body_entered(body):
-	if body.has_method("take_damage"):
-		body.take_damage(DAMAGE_ATK_1, global_position)
+func _on_attack_hitbox_1_body_entered(body: Node2D) -> void:
+	print("Hit something: ", body.name) # DEBUG PRINT
+	if body.name == "Player": # Or body.is_in_group("Player")
+		if body.has_method("take_damage"):
+		   # Deal 10 damage, pass enemy position for knockback calculation
+			body.take_damage(DAMAGE_ATK_1, global_position) 
 
 # SIGNAL 2: Bite (Damage + Knockback)
 # MAKE SURE THIS IS CONNECTED IN NODE TAB!
@@ -200,7 +228,7 @@ func _on_attack_hitbox_2_body_entered(body):
 	# 2. DAMAGE LOGIC
 	if body.has_method("take_damage"):
 		print(">>> CRUNCH! Bit the player!")
-		body.take_damage(DAMAGE_ATK_2, global_position, KNOCKBACK_FORCE)
+		body.take_damage(DAMAGE_ATK_2, global_position)
 		
 		# Turn off immediately so we don't hit 60 times a second
 		is_biting_active = false

@@ -391,6 +391,7 @@ target_position = Vector2(0, 20)
 [node name="AttackHitbox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="AttackHitbox"]
-position = Vector2(17, 13)
+position = Vector2(23, 13)
 shape = SubResource("RectangleShape2D_gkg7m")
-disabled = true
+
+[connection signal="body_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_body_entered"]

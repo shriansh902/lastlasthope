@@ -200,3 +200,12 @@ func die():
 	current_state = State.DIE
 	velocity.x = 0
 	anim.play("Die")
+
+
+
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if body.name == "Player": # Or body.is_in_group("Player")
+		if body.has_method("take_damage"):
+		   # Deal 10 damage, pass enemy position for knockback calculation
+			body.take_damage(10, global_position) 

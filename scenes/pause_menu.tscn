@@ -1,12 +1,78 @@
-[gd_scene load_steps=20 format=3 uid="uid://ceaes0if7fwsr"]
+[gd_scene load_steps=33 format=3 uid="uid://ceaes0if7fwsr"]
 
 [ext_resource type="Shader" uid="uid://dpm48ajoobkqy" path="res://scripts/pausemenu.gdshader" id="1_s07g4"]
 [ext_resource type="Script" uid="uid://c24gumd7ghia3" path="res://scripts/pausemenu.gd" id="1_yi01j"]
 [ext_resource type="Texture2D" uid="uid://cvv3uqtetu0ou" path="res://assets/sprites/men.png" id="3_7ij3c"]
+[ext_resource type="Script" uid="uid://b8wbfaib4vl8k" path="res://scripts/fullscreen.gd" id="4_7l7mv"]
+[ext_resource type="Script" uid="uid://d4hra3mk2vj7r" path="res://scenes/music.gd" id="5_v4r4p"]
+[ext_resource type="Script" uid="uid://cos0mxqr8y8uq" path="res://scripts/sfx.gd" id="6_v4r4p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5wqmm"]
 shader = ExtResource("1_s07g4")
 shader_parameter/lod = 0.0
+
+[sub_resource type="Animation" id="Animation_yi01j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s07g4"]
+resource_name = "blur"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.186000056335]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ij3c"]
+_data = {
+&"RESET": SubResource("Animation_yi01j"),
+&"blur": SubResource("Animation_s07g4")
+}
+
+[sub_resource type="SystemFont" id="SystemFont_1s2dm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ij3c"]
 texture = ExtResource("3_7ij3c")
@@ -92,66 +158,35 @@ expand_margin_top = 15.0
 expand_margin_right = 25.0
 expand_margin_bottom = 15.0
 
-[sub_resource type="Animation" id="Animation_yi01j"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:material:shader_parameter/lod")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../PanelContainer:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v4r4p"]
 
-[sub_resource type="Animation" id="Animation_s07g4"]
-resource_name = "blur"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:material:shader_parameter/lod")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.186000056335]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../PanelContainer:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1s2dm"]
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ij3c"]
-_data = {
-&"RESET": SubResource("Animation_yi01j"),
-&"blur": SubResource("Animation_s07g4")
-}
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_88e76"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_88e76"]
+color = Color(1, 1, 1, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_knqa7"]
+color = Color(0.29803923, 0.38431373, 0.8784314, 1)
+thickness = 7
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_71k7c"]
+color = Color(0.29803923, 0.38431373, 0.8784314, 1)
+thickness = 7
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_cmnsq"]
+color = Color(1, 1, 1, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ofnjo"]
+color = Color(0.29866168, 0.38466492, 0.88036823, 1)
+thickness = 7
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_1rgno"]
+color = Color(0.29803923, 0.38431373, 0.8784314, 1)
+thickness = 7
 
 [node name="PauseMenu" type="Control"]
 process_mode = 3
@@ -169,6 +204,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -159.0
+offset_right = 531.0
+offset_bottom = 269.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -180,61 +219,12 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -207.0
-offset_top = -202.5
-offset_right = 207.0
-offset_bottom = 202.5
+offset_left = -235.0
+offset_top = -245.0
+offset_right = 251.0
+offset_bottom = 243.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
-layout_mode = 2
-
-[node name="Resume" type="Button" parent="PanelContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_colors/font_color = Color(0.92156863, 0.8862745, 0.7764706, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxTexture_7ij3c")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_p26fq")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bycxt")
-text = "Resume"
-
-[node name="Restart" type="Button" parent="PanelContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_colors/font_color = Color(0.92156863, 0.8862745, 0.7764706, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxTexture_i2fnx")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_2ei3r")
-theme_override_styles/hover = SubResource("StyleBoxTexture_63aph")
-text = "Restart"
-
-[node name="Quit" type="Button" parent="PanelContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_colors/font_color = Color(0.92156863, 0.8862745, 0.7764706, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxTexture_strxr")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_kds5b")
-theme_override_styles/hover = SubResource("StyleBoxTexture_hfu63")
-text = "Quit
-"
-
-[node name="Menu" type="Button" parent="PanelContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_colors/font_color = Color(0.92156863, 0.8862745, 0.7764706, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxTexture_7vg3r")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_dbaml")
-theme_override_styles/hover = SubResource("StyleBoxTexture_lk6r0")
-text = "Menu
-"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../ColorRect")
@@ -251,11 +241,216 @@ process_mode = 3
 [node name="OpenSFX" type="AudioStreamPlayer" parent="."]
 process_mode = 3
 
-[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_mouse_entered"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
-[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Restart" to="." method="_on_restart_mouse_entered"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
-[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_mouse_entered"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Menu" to="." method="_on_menu_mouse_entered"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Resume" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 168.0
+offset_right = 642.0
+offset_bottom = 239.0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_constants/outline_size = 11
+theme_override_constants/icon_max_width = 0
+theme_override_fonts/font = SubResource("SystemFont_1s2dm")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_7ij3c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_p26fq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bycxt")
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 663.0
+offset_top = 255.0
+offset_right = 774.0
+offset_bottom = 320.0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_constants/outline_size = 11
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_i2fnx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2ei3r")
+theme_override_styles/hover = SubResource("StyleBoxTexture_63aph")
+text = "Restart 
+Level"
+
+[node name="Quit" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 517.0
+offset_top = 514.0
+offset_right = 644.0
+offset_bottom = 580.0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxTexture_strxr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kds5b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hfu63")
+text = "Quit
+"
+
+[node name="Menu" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 256.0
+offset_right = 496.0
+offset_bottom = 321.0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_constants/outline_size = 11
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_7vg3r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dbaml")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lk6r0")
+text = "Main 
+Menu
+"
+
+[node name="Controls" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 257.0
+offset_right = 640.0
+offset_bottom = 322.0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_constants/outline_size = 11
+theme_override_constants/line_spacing = -7
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_7vg3r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dbaml")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lk6r0")
+text = "Controls
+"
+
+[node name="Sword" type="CheckButton" parent="Control"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 372.0
+offset_right = 734.0
+offset_bottom = 408.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_v4r4p")
+button_pressed = true
+text = "Get Sword"
+
+[node name="Armour" type="CheckButton" parent="Control"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 335.0
+offset_right = 733.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1s2dm")
+button_pressed = true
+text = "Get Armour"
+
+[node name="fullscreen" type="CheckButton" parent="Control"]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 471.0
+offset_right = 732.0
+offset_bottom = 506.0
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxEmpty_88e76")
+button_pressed = true
+text = "Full Screen Mode"
+script = ExtResource("4_7l7mv")
+
+[node name="music" type="HSlider" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 586.0
+offset_top = 396.0
+offset_right = 757.0
+offset_bottom = 416.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_88e76")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_knqa7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_71k7c")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("5_v4r4p")
+audio_bus_name = "music_bus"
+
+[node name="Label" type="Label" parent="Control/music"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -23.0
+offset_right = -199.0
+offset_bottom = 18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Music Volume"
+
+[node name="sfx" type="HSlider" parent="Control"]
+layout_mode = 0
+offset_left = 606.0
+offset_top = 444.0
+offset_right = 778.0
+offset_bottom = 460.0
+theme_override_styles/slider = SubResource("StyleBoxLine_cmnsq")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_ofnjo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_1rgno")
+value = 50.0
+script = ExtResource("6_v4r4p")
+
+[node name="Label" type="Label" parent="Control/sfx"]
+layout_mode = 0
+offset_left = -205.0
+offset_top = -3.0
+offset_right = -20.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "SFX Volume"
+
+[node name="s" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="mouse_entered" from="Control/Resume" to="." method="_on_resume_mouse_entered"]
+[connection signal="pressed" from="Control/Resume" to="." method="_on_resume_pressed"]
+[connection signal="mouse_entered" from="Control/Restart" to="." method="_on_restart_mouse_entered"]
+[connection signal="pressed" from="Control/Restart" to="." method="_on_restart_pressed"]
+[connection signal="mouse_entered" from="Control/Quit" to="." method="_on_quit_mouse_entered"]
+[connection signal="pressed" from="Control/Quit" to="." method="_on_quit_pressed"]
+[connection signal="mouse_entered" from="Control/Menu" to="." method="_on_menu_mouse_entered"]
+[connection signal="pressed" from="Control/Menu" to="." method="_on_menu_pressed"]
+[connection signal="mouse_entered" from="Control/Controls" to="." method="_on_menu_mouse_entered"]
+[connection signal="pressed" from="Control/Controls" to="." method="_on_controls_pressed"]
+[connection signal="toggled" from="Control/Sword" to="." method="_on_sword_toggled"]
+[connection signal="toggled" from="Control/Armour" to="." method="_on_armour_toggled"]
+[connection signal="toggled" from="Control/fullscreen" to="Control/fullscreen" method="_on_toggled"]
+[connection signal="value_changed" from="Control/music" to="Control/music" method="_on_value_changed"]
+[connection signal="value_changed" from="Control/sfx" to="Control/sfx" method="_on_value_changed"]

@@ -86,7 +86,6 @@ script = ExtResource("1_e7xw0")
 metadata/_edit_vertical_guides_ = [572.0]
 
 [node name="Panel" type="Panel" parent="."]
-visible = false
 offset_left = 36.0
 offset_top = 183.0
 offset_right = 1100.0
@@ -199,6 +198,7 @@ theme_override_font_sizes/font_size = 17
 text = "Full Screen Mode"
 
 [node name="Control" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

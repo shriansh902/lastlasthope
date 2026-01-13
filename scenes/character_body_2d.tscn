@@ -1,4 +1,4 @@
-[gd_scene load_steps=352 format=3 uid="uid://b5qcitgtpdkdy"]
+[gd_scene load_steps=354 format=3 uid="uid://b5qcitgtpdkdy"]
 
 [ext_resource type="Script" uid="uid://y6jcqrh0hvfr" path="res://scenes/character_body_2d.gd" id="1_dd465"]
 [ext_resource type="Texture2D" uid="uid://lwkddhke0n5" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Rolling-No-Up.png" id="2_4sjlk"]
@@ -35,6 +35,8 @@
 [ext_resource type="Texture2D" uid="uid://c85nsaygmeoll" path="res://assets/sprites/CharacterPack-Version1/120x80_PNGSheets/Run.png" id="28_teyxv"]
 [ext_resource type="Texture2D" uid="uid://qsehvnar5maw" path="res://assets/sprites/CharacterPack-Version1/120x80_PNGSheets/Character-Armor-Invisible.png" id="30_teyxv"]
 [ext_resource type="Texture2D" uid="uid://5wj5rtg7txxm" path="res://assets/sprites/CharacterPack-Version1/120x80_PNGSheets/Hanging.png" id="31_q7f82"]
+[ext_resource type="AudioStream" uid="uid://bmrlu111makx8" path="res://assets/sprites/audio/jump.wav" id="36_m8ak6"]
+[ext_resource type="AudioStream" uid="uid://0fwo3x1fchpt" path="res://assets/sprites/audio/Doublejump.wav" id="37_xvfxd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1kp85"]
 radius = 6.0
@@ -2562,7 +2564,6 @@ libraries = {
 [node name="sp_animations" parent="." instance=ExtResource("16_inrnk")]
 position = Vector2(-2, -4)
 scale = Vector2(1.1965625, 1.1184375)
-animation = &"sphere3*"
 frame = 23
 frame_progress = 1.0
 
@@ -2610,6 +2611,16 @@ one_shot = true
 [node name="Healing timer" type="Timer" parent="."]
 unique_name_in_owner = true
 wait_time = 5.0
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Jump" type="AudioStreamPlayer" parent="Node2D"]
+stream = ExtResource("36_m8ak6")
+bus = &"SFX_bus"
+
+[node name="Doublejump" type="AudioStreamPlayer" parent="Node2D"]
+stream = ExtResource("37_xvfxd")
+bus = &"SFX_bus"
 
 [connection signal="timeout" from="Invisibility timer" to="." method="_on_invisibility_timer_timeout"]
 [connection signal="timeout" from="Healing timer" to="." method="_on_healing_timer_timeout"]

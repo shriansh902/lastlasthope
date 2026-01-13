@@ -15,6 +15,10 @@ run/main_scene="uid://bw7baxn5elqww"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameEvents="*res://scripts/GameEvents.gd"
+
 [display]
 
 window/size/viewport_height=740

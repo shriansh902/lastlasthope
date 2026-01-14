@@ -6,9 +6,5 @@ extends Node2D
 
 func _ready():
 	# 1. connect the signals
-	player.health_changed.connect(hud.update_health)
-	player.stamina_changed.connect(hud.update_stamina)
-	
+	player.health_changed.connect(hud.update_health_ui)
 	# 2. Force an update right now so bars start full
-	hud.update_health(player.current_health)
-	hud.update_stamina(player.current_stamina)

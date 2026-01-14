@@ -8,9 +8,20 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var invisibility_timer: Timer = %"Invisibility timer"
 @onready var healing_timer: Timer = %"Healing timer"
+# --- NEW HEALTH VARIABLES ---
+signal health_changed(current, max)
+signal player_died
 
+@export var max_health: int = 100
+var current_health: int = 100
 
-enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing}
+# Knockback handling
+var knockback_vector: Vector2 = Vector2.ZERO
+const KNOCKBACK_FORCE: float = 300.0
+const KNOCKBACK_FRICTION: float = 5.0
+# ----------------------------
+
+enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing, HURT, DEATH}
 var ActiveState = STATE.FALL
 var can_double_jump = true
 var can_heal = true
@@ -37,9 +48,15 @@ var UnlockHealing = false
 var UnlockElementInfusion = false
 
 func _ready() -> void:
+	current_health = max_health
 	start_step_process(ActiveState)
 	ledge_climb_ray_cast.add_exception(self)
 	GameEvents.level_updated.connect(_on_level_signal_received)
+	health_changed.emit(current_health, max_health)
+	GameEvents.change_character_sprite.connect(on_sprite_changed)
+
+func on_sprite_changed(l):
+	LvNo = l
 
 func _on_level_signal_received(new_lv: int):
 	LvNo = new_lv
@@ -50,17 +67,47 @@ func _physics_process(delta: float) -> void:
 		LvNo+= 1
 	$Label.text = "State: %s" % [STATE.keys()[ActiveState]]
 	if Input.is_action_just_pressed("Heal") and can_heal == true:
-		$sp_animations.play("sphere3*")
-		healing_timer.start()
-		can_heal = false
+		if current_health < max_health:
+			heal_player(30)
+			$sp_animations.play("sphere3*")
+			healing_timer.start()
+			can_heal = false
+		
 	move_and_slide()
+func heal_player(amount: int):
+	current_health += amount
+	current_health = clamp(current_health, 0, max_health)
+	health_changed.emit(current_health, max_health)
 
+# This is the "Interface" function your enemies will call
+func take_damage(amount: int, knockback_source_pos: Vector2 = Vector2.ZERO) -> void:
+	if ActiveState == STATE.DEATH or ActiveState == STATE.INVISIBLE:
+		return # Don't take damage if dead or invisible
+	current_health -= amount
+	current_health = clamp(current_health, 0, max_health)
+	health_changed.emit(current_health, max_health)
+	if current_health <= 0:
+		start_step_process(STATE.DEATH)
+	else:
+		if knockback_source_pos != Vector2.ZERO:
+			var dir = (global_position - knockback_source_pos).normalized()
+			knockback_vector = dir * KNOCKBACK_FORCE
+			# Push up slightly so they don't get stuck on floor friction
+			knockback_vector.y = -200 
+		start_step_process(STATE.HURT)
 
 func start_step_process(ToState : STATE):
 	var previous = ActiveState
 	ActiveState = ToState
 	
 	match ActiveState:
+		STATE.HURT:
+			animated_sprite_2d.play("%d_Damaged" % LvNo)
+		STATE.DEATH:
+			animated_sprite_2d.play("%d_Death" % LvNo)
+			velocity = Vector2.ZERO
+			player_died.emit()
+			collision_shape_2d.set_deferred("disabled",true)
 		STATE.FALL:
 			#if previous != STATE.DOUBLE_JUMP:
 			animated_sprite_2d.play("%d_Fall" % LvNo)
@@ -119,6 +166,15 @@ func start_step_process(ToState : STATE):
 			animated_sprite_2d.play_backwards("%d_Invis" % LvNo)
 func current_process(delta: float):
 	match ActiveState:
+		STATE.HURT:
+			velocity.x = knockback_vector.x
+			velocity.y += Gravity * delta
+			knockback_vector.x = move_toward(knockback_vector.x, 0, KNOCKBACK_FRICTION)
+			if abs(knockback_vector.x) < 10 and is_on_floor():
+				start_step_process(STATE.WALK)
+		STATE.DEATH:
+			velocity.x = 0
+			velocity.y += Gravity * delta
 		STATE.FALL:
 			velocity.y = move_toward(velocity.y , InitialVelocity, delta * Gravity)
 			Movement()

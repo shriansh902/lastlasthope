@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://ceaes0if7fwsr"]
+[gd_scene load_steps=48 format=3 uid="uid://ceaes0if7fwsr"]
 
 [ext_resource type="Shader" uid="uid://dpm48ajoobkqy" path="res://scripts/pausemenu.gdshader" id="1_s07g4"]
 [ext_resource type="Script" uid="uid://c24gumd7ghia3" path="res://scripts/pausemenu.gd" id="1_yi01j"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b8wbfaib4vl8k" path="res://scripts/fullscreen.gd" id="4_7l7mv"]
 [ext_resource type="Script" uid="uid://d4hra3mk2vj7r" path="res://scenes/music.gd" id="5_v4r4p"]
 [ext_resource type="Script" uid="uid://cos0mxqr8y8uq" path="res://scripts/sfx.gd" id="6_v4r4p"]
+[ext_resource type="Texture2D" uid="uid://ct6yqtmkee16p" path="res://assets/sprites/button assets/men.png" id="7_1s2dm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5wqmm"]
 shader = ExtResource("1_s07g4")
@@ -73,6 +74,7 @@ _data = {
 }
 
 [sub_resource type="SystemFont" id="SystemFont_1s2dm"]
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ij3c"]
 texture = ExtResource("3_7ij3c")
@@ -95,6 +97,8 @@ expand_margin_top = 15.0
 expand_margin_right = 25.0
 expand_margin_bottom = 15.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3o3g3"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i2fnx"]
 texture = ExtResource("3_7ij3c")
 expand_margin_left = 25.0
@@ -115,6 +119,8 @@ expand_margin_left = 25.0
 expand_margin_top = 15.0
 expand_margin_right = 25.0
 expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h5b1d"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_strxr"]
 texture = ExtResource("3_7ij3c")
@@ -137,6 +143,8 @@ expand_margin_top = 15.0
 expand_margin_right = 25.0
 expand_margin_bottom = 15.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4hnlu"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7vg3r"]
 texture = ExtResource("3_7ij3c")
 expand_margin_left = 25.0
@@ -157,6 +165,10 @@ expand_margin_left = 25.0
 expand_margin_top = 15.0
 expand_margin_right = 25.0
 expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_avs0h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ar2xs"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v4r4p"]
 
@@ -188,6 +200,33 @@ thickness = 7
 color = Color(0.29803923, 0.38431373, 0.8784314, 1)
 thickness = 7
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_knqa7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_71k7c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cmnsq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ofnjo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1rgno"]
+
+[sub_resource type="Theme" id="Theme_4hnlu"]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_knqa7")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_71k7c")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_cmnsq")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_ofnjo")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_1rgno")
+
+[sub_resource type="Gradient" id="Gradient_3o3g3"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 0.7529412, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h5b1d"]
+gradient = SubResource("Gradient_3o3g3")
+height = 55
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jkjer"]
+
 [node name="PauseMenu" type="Control"]
 process_mode = 3
 layout_mode = 3
@@ -204,10 +243,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -159.0
-offset_right = 531.0
-offset_bottom = 269.0
+offset_left = -266.0
+offset_top = -123.0
+offset_right = 465.0
+offset_bottom = 305.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -262,6 +301,7 @@ theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxTexture_7ij3c")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p26fq")
 theme_override_styles/hover = SubResource("StyleBoxTexture_bycxt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3o3g3")
 text = "Resume"
 
 [node name="Restart" type="Button" parent="Control"]
@@ -279,6 +319,7 @@ theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_i2fnx")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2ei3r")
 theme_override_styles/hover = SubResource("StyleBoxTexture_63aph")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_h5b1d")
 text = "Restart 
 Level"
 
@@ -296,6 +337,7 @@ theme_override_font_sizes/font_size = 27
 theme_override_styles/normal = SubResource("StyleBoxTexture_strxr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kds5b")
 theme_override_styles/hover = SubResource("StyleBoxTexture_hfu63")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4hnlu")
 text = "Quit
 "
 
@@ -314,6 +356,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_7vg3r")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dbaml")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lk6r0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_avs0h")
 text = "Main 
 Menu
 "
@@ -333,17 +376,22 @@ theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_7vg3r")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_dbaml")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lk6r0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ar2xs")
 text = "Controls
 "
 
 [node name="Sword" type="CheckButton" parent="Control"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 440.0
 offset_top = 372.0
 offset_right = 734.0
 offset_bottom = 408.0
+theme_override_colors/font_hover_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9254902, 0.75686276, 0.60784316, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/focus = SubResource("StyleBoxEmpty_v4r4p")
+theme_override_colors/button_checked_color = Color(0.29803923, 0.38431373, 0.8784314, 1)
 button_pressed = true
 text = "Get Sword"
 
@@ -353,9 +401,11 @@ offset_left = 440.0
 offset_top = 335.0
 offset_right = 733.0
 offset_bottom = 370.0
-theme_override_colors/font_color = Color(0.18431373, 0.19215687, 0.17254902, 1)
+theme_override_colors/font_hover_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9764706, 0.8, 0.6431373, 1)
 theme_override_font_sizes/font_size = 19
 theme_override_styles/focus = SubResource("StyleBoxEmpty_1s2dm")
+theme_override_colors/button_checked_color = Color(0.25882354, 0.33333334, 0.77254903, 1)
 button_pressed = true
 text = "Get Armour"
 
@@ -434,10 +484,306 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "SFX Volume"
 
-[node name="s" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(571, 384.00003)
+scale = Vector2(1.2072133, 1.3744015)
+texture = ExtResource("7_1s2dm")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -135.0
+offset_right = 202.0
+offset_bottom = 172.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4hnlu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28800002, 0.3, 0.27, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 34
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Left" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Left"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Left"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Move Left"
+
+[node name="Right" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Right"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Right"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Move Right"
+
+[node name="Down" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Down"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Down"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Sit To Rest"
+
+[node name="Up" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Up"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Up"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Stand Up"
+
+[node name="Jump" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Jump"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Jump"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Jump/ Double Jump/ Glide"
+
+[node name="Attack" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Attack"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Attack"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Attack"
+
+[node name="roll" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/roll"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/roll"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Roll"
+
+[node name="invisible" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/invisible"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/invisible"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Intagibilty And  Invisibility "
+
+[node name="pulse_circ" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/pulse_circ"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/pulse_circ"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Circular Tesla Pulse"
+
+[node name="pulse_str" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/pulse_str"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/pulse_str"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Kamehameya "
+
+[node name="elements" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/elements"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/elements"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Elemental Infusion"
+
+[node name="Dash" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Dash"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Dash"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Dash Forward"
+
+[node name="Heal" type="TextureRect" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h5b1d")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer/Heal"]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 411.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/Heal"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.9764706, 0.8, 0.6431373, 1)
+theme_override_font_sizes/font_size = 22
+text = "Health Regenration"
+
+[node name="backfromcontrols" type="Button" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jkjer")
+text = "Back"
 
 [connection signal="mouse_entered" from="Control/Resume" to="." method="_on_resume_mouse_entered"]
 [connection signal="pressed" from="Control/Resume" to="." method="_on_resume_pressed"]
@@ -454,3 +800,4 @@ offset_bottom = 40.0
 [connection signal="toggled" from="Control/fullscreen" to="Control/fullscreen" method="_on_toggled"]
 [connection signal="value_changed" from="Control/music" to="Control/music" method="_on_value_changed"]
 [connection signal="value_changed" from="Control/sfx" to="Control/sfx" method="_on_value_changed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/backfromcontrols" to="." method="_on_backfromcontrols_pressed"]

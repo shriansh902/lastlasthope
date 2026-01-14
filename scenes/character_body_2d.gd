@@ -27,9 +27,7 @@ var can_double_jump = true
 var can_heal = true
 var facingDir = 1.0
 
-var LvNo = 1
-
-
+var LvNo = 3
 var fff = false
 
 const  InitialVelocity = 150
@@ -44,27 +42,29 @@ var UnlockDoubleJump = true
 var UnlockGlide = false
 
 var UnlockInvisibility = true
-
-var UnlockEnvironmentPhasing = false
 var UnlockPulseHorizontal = false
 var UnlockPulseCircular = false
 var UnlockHealing = false
 var UnlockElementInfusion = false
-var UnlockClone = false
-var UnlockStunSlow = false
 
 func _ready() -> void:
 	current_health = max_health
 	start_step_process(ActiveState)
 	ledge_climb_ray_cast.add_exception(self)
+	GameEvents.level_updated.connect(_on_level_signal_received)
 	health_changed.emit(current_health, max_health)
 	GameEvents.change_character_sprite.connect(on_sprite_changed)
 
 func on_sprite_changed(l):
 	LvNo = l
 
+func _on_level_signal_received(new_lv: int):
+	LvNo = new_lv
+	
 func _physics_process(delta: float) -> void:
-	current_process(delta)
+	current_process(delta) 
+	if Input.is_action_just_pressed("elements"):
+		LvNo+= 1
 	$Label.text = "State: %s" % [STATE.keys()[ActiveState]]
 	if Input.is_action_just_pressed("Heal") and can_heal == true:
 		if current_health < max_health:
@@ -164,7 +164,6 @@ func start_step_process(ToState : STATE):
 			
 		STATE.InvisToNormal:
 			animated_sprite_2d.play_backwards("%d_Invis" % LvNo)
-			
 func current_process(delta: float):
 	match ActiveState:
 		STATE.HURT:
@@ -276,6 +275,7 @@ func current_process(delta: float):
 				start_step_process(STATE.WALK)
 				
 		STATE.INVISIBLE:
+			Movement()
 			if Input.is_action_just_pressed("Heal"):
 				if UnlockHealing == true:
 					$sp_animations.play("sphere3*")
@@ -283,7 +283,6 @@ func current_process(delta: float):
 		STATE.InvisToNormal:
 			if Input.is_action_just_pressed("Left") or Input.is_action_just_pressed("Right"):
 				start_step_process(STATE.WALK)
-			
 func Movement() -> void:
 	var input = signf(Input.get_axis("Left","Right"))
 	if input:

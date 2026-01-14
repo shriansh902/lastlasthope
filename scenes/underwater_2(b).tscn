@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://m0far8bwpu2k"]
+
+[node name="underwater_2(b)" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+format = 2

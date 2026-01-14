@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=4 uid="uid://dejtvkwqjv0pm"]
 
 [ext_resource type="Texture2D" uid="uid://bfrusi1kn56bd" path="res://assets/sprites/1718.png" id="1_2aawl"]
-[ext_resource type="Script" uid="uid://bqgs1xqd6wer5" path="res://under_water_1(c).gd" id="1_2n2ca"]
+[ext_resource type="Script" uid="uid://bqgs1xqd6wer5" path="res://scripts/under_water_1(c).gd" id="1_2n2ca"]
 [ext_resource type="Texture2D" uid="uid://dq1x6ahi2ptbk" path="res://assets/sprites/Night/props/desert-ruins.png" id="2_2svjc"]
 [ext_resource type="PackedScene" uid="uid://ckll5yrmms5mj" path="res://scenes/plank.tscn" id="3_2svjc"]
 [ext_resource type="Texture2D" uid="uid://d0446liwjsxjr" path="res://assets/sprites/Assets/background.png" id="5_4lnxw"]

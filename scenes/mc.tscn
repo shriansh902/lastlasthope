@@ -363,7 +363,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"new_animation",
-"speed": 10.0
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -401,8 +401,10 @@ script = ExtResource("1_ccss8")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_5yr8g")
-animation = &"invisible2"
+animation = &"new_animation"
 autoplay = "Idle"
+frame = 6
+frame_progress = 0.2221935
 
 [node name="StandingBox" type="CollisionShape2D" parent="."]
 position = Vector2(0, -21)

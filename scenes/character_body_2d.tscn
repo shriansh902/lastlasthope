@@ -1,4 +1,4 @@
-[gd_scene load_steps=352 format=3 uid="uid://b5qcitgtpdkdy"]
+[gd_scene load_steps=358 format=3 uid="uid://b5qcitgtpdkdy"]
 
 [ext_resource type="Script" uid="uid://y6jcqrh0hvfr" path="res://scenes/character_body_2d.gd" id="1_dd465"]
 [ext_resource type="Texture2D" uid="uid://lwkddhke0n5" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Rolling-No-Up.png" id="2_4sjlk"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bmv0wlxrv6tof" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-hurt.png" id="13_2dyae"]
 [ext_resource type="Texture2D" uid="uid://ymtlxay06qa4" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-falling.png" id="13_mamov"]
 [ext_resource type="Texture2D" uid="uid://gai7cice5lxo" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-Attack-idle2.png" id="15_7oyl4"]
+[ext_resource type="Texture2D" uid="uid://rg7uite5q7bj" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-Attack-1.png" id="15_ufs60"]
 [ext_resource type="PackedScene" uid="uid://dyb173mg0tuj0" path="res://scenes/sp_animations.tscn" id="16_inrnk"]
 [ext_resource type="Texture2D" uid="uid://42hnipb252kr" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-jump.png" id="16_u2kg2"]
 [ext_resource type="Texture2D" uid="uid://bceqpubsaryaf" path="res://assets/sprites/CharacterPack-Version1/Character-Weapon/Character-run-weapon.png" id="17_33wo8"]
@@ -511,17 +512,33 @@ region = Rect2(576, 0, 96, 64)
 atlas = ExtResource("9_au0nh")
 region = Rect2(672, 0, 96, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_87xcl"]
-atlas = ExtResource("13_2dyae")
-region = Rect2(96, 0, 96, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s0eo5"]
-atlas = ExtResource("13_2dyae")
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwbuj"]
+atlas = ExtResource("15_ufs60")
 region = Rect2(0, 0, 96, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k42ce"]
-atlas = ExtResource("13_2dyae")
+[sub_resource type="AtlasTexture" id="AtlasTexture_klhtj"]
+atlas = ExtResource("15_ufs60")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2uaw"]
+atlas = ExtResource("15_ufs60")
 region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_br6vq"]
+atlas = ExtResource("15_ufs60")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upm0c"]
+atlas = ExtResource("15_ufs60")
+region = Rect2(384, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3qh7"]
+atlas = ExtResource("15_ufs60")
+region = Rect2(480, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_no8sr"]
+atlas = ExtResource("15_ufs60")
+region = Rect2(576, 0, 96, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yt2mk"]
 atlas = ExtResource("13_2dyae")
@@ -1710,7 +1727,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"2_AttackMain",
-"speed": 12.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1739,17 +1756,29 @@ animations = [{
 }],
 "loop": false,
 "name": &"2_AttackOver",
-"speed": 10.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_87xcl")
+"texture": SubResource("AtlasTexture_cwbuj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_s0eo5")
+"texture": SubResource("AtlasTexture_klhtj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k42ce")
+"texture": SubResource("AtlasTexture_j2uaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_br6vq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upm0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3qh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_no8sr")
 }],
 "loop": false,
 "name": &"2_AttackStab",
@@ -2547,6 +2576,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ufs60"]
+size = Vector2(18.375, 17.875)
+
 [node name="CharacterBody2D" type="CharacterBody2D"]
 script = ExtResource("1_dd465")
 
@@ -2562,7 +2594,6 @@ libraries = {
 [node name="sp_animations" parent="." instance=ExtResource("16_inrnk")]
 position = Vector2(-2, -4)
 scale = Vector2(1.1965625, 1.1184375)
-animation = &"sphere3*"
 frame = 23
 frame_progress = 1.0
 
@@ -2570,7 +2601,7 @@ frame_progress = 1.0
 unique_name_in_owner = true
 position = Vector2(-2, -12)
 sprite_frames = SubResource("SpriteFrames_gh552")
-animation = &"3_Invis"
+animation = &"2_AttackMain"
 
 [node name="coyote" type="Timer" parent="."]
 unique_name_in_owner = true
@@ -2611,5 +2642,12 @@ one_shot = true
 unique_name_in_owner = true
 wait_time = 5.0
 
+[node name="AttackHitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(22.8125, 0)
+shape = SubResource("RectangleShape2D_ufs60")
+
 [connection signal="timeout" from="Invisibility timer" to="." method="_on_invisibility_timer_timeout"]
 [connection signal="timeout" from="Healing timer" to="." method="_on_healing_timer_timeout"]
+[connection signal="body_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_body_entered"]

@@ -7,14 +7,21 @@ extends CharacterBody2D
 const GRAVITY = 980.0
 const MOVE_SPEED = 300.0
 const JUMP_FORCE = -400.0
+const KNOCKBACK_FORCE = 250.0 
+const KNOCKBACK_FRICTION = 800.0
 
 # Intelligence ranges
 const SIGHT_RANGE = 640.0   
 const ATTACK_RANGE = 40.0   
 const RETREAT_RANGE = 30.0  
 
+# Health & Combat Settings
+@export var max_health: int = 50
+var current_health: int = 50
+var stun_duration: float = 0.0
+
 # State Machine
-enum State { IDLE, CHASE, RETREAT, ATTACK, JUMP }
+enum State { IDLE, CHASE, RETREAT, ATTACK, JUMP, STUNNED, DEATH }
 var current_state = State.IDLE
 
 # Jump Timer
@@ -31,25 +38,23 @@ var is_attacking = false
 @onready var wall_checker = $WallChecker 
 @onready var floor_checker = $FloorChecker
 @onready var attack_hitbox = $AttackHitbox 
+
 var player = null 
 
 func _ready():
 	player = get_parent().get_node_or_null("Player")
-	
-	# Force connection just in case editor disconnected it
+	current_health = max_health # Set initial health
+
+	# Signal Connection
 	if not attack_hitbox.body_entered.is_connected(_on_attack_hitbox_body_entered):
 		attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
-		print("Signal was broken, reconnected it via code!")    
+	
+	# Safety Check
 	attack_hitbox.monitoring = false
+	attack_hitbox.monitorable = true 
 	
 	if not player:
 		push_error("Enemy could not find node named 'Player'!")
-		
-	# --- FIX 1: SAFETY OFF BY DEFAULT ---
-	# Ensure the hitbox doesn't hurt anyone until we attack
-	# Note: In the Inspector, keep CollisionShape2D 'Disabled' UNCHECKED.
-	attack_hitbox.monitoring = false
-	attack_hitbox.monitorable = true 
 
 # ==============================================================================
 # 3. PHYSICS LOOP
@@ -60,6 +65,12 @@ func _physics_process(delta):
 	if jump_cooldown_timer > 0:
 		jump_cooldown_timer -= delta
 	
+	# Dead logic: slide to a stop
+	if current_state == State.DEATH:
+		velocity.x = move_toward(velocity.x, 0, KNOCKBACK_FRICTION * delta)
+		move_and_slide()
+		return
+
 	if not player:
 		velocity.x = 0
 		play_anim("Idle")
@@ -77,6 +88,8 @@ func _physics_process(delta):
 			process_attack_state()
 		State.JUMP:
 			process_jump_state()
+		State.STUNNED:
+			process_stunned_state(delta)
 			
 	move_and_slide()
 
@@ -87,6 +100,61 @@ func _physics_process(delta):
 func apply_gravity(delta):
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
+
+# --- DAMAGE FUNCTION (Logic Only, No UI) ---
+func take_damage(amount: int, knockback_source_pos: Vector2 = Vector2.ZERO, custom_velocity: Vector2 = Vector2.ZERO) -> void:
+	if current_state == State.DEATH:
+		return 
+	
+	current_health -= amount
+	# Optional: Print to console so you know it worked
+	print("Enemy Hit! HP Left: ", current_health) 
+	
+	if current_health <= 0:
+		die()
+		return
+	
+	# STUN LOGIC
+	is_attacking = false
+	attack_hitbox.monitoring = false 
+	current_state = State.STUNNED
+	
+	# Random stun time between 0.6s and 1.0s
+	
+	if custom_velocity != Vector2.ZERO:
+		velocity = custom_velocity
+		stun_duration = 1.2
+	# KNOCKBACK LOGIC
+	else :
+		stun_duration = randf_range(0.3, 0.6)
+		if knockback_source_pos != Vector2.ZERO:
+			var dir = (global_position - knockback_source_pos).normalized()
+			velocity.x = dir.x * KNOCKBACK_FORCE
+			velocity.y = -150 
+	
+	play_anim("Hurt")
+
+func die():
+	current_state = State.DEATH
+	play_anim("Die") 
+	
+	# Disable collisions so player walks through corpse
+	$CollisionShape2D.set_deferred("disabled", true)
+	attack_hitbox.set_deferred("monitoring", false)
+	
+	# Wait 2 seconds then delete
+	await get_tree().create_timer(2.0).timeout
+	queue_free()
+
+func process_stunned_state(delta):
+	# Slide to a stop while stunned
+	velocity.x = move_toward(velocity.x, 0, KNOCKBACK_FRICTION * delta)
+	
+	stun_duration -= delta
+	if stun_duration <= 0:
+		current_state = State.CHASE
+
+# --- EXISTING MOVEMENT LOGIC ---
 
 func process_idle_state():
 	velocity.x = 0
@@ -113,7 +181,6 @@ func process_chase_state():
 	velocity.x = dir_to_player * MOVE_SPEED
 	play_anim("Run")
 	
-	# Ledge & Wall Logic
 	if is_on_floor() and not floor_checker.is_colliding():
 		perform_jump()
 	
@@ -161,18 +228,17 @@ func can_see_player():
 	if "is_invisible" in player and player.is_invisible: return false
 	return true
 
-# --- FIX 2: FLIP THE HITBOX ---
 func face_direction(dir):
 	if dir > 0:
 		sprite.flip_h = false
 		wall_checker.scale.x = 1
 		floor_checker.position.x = 15 
-		attack_hitbox.scale.x = 1 # Flip Hitbox Right
+		attack_hitbox.scale.x = 1 
 	elif dir < 0:
 		sprite.flip_h = true
 		wall_checker.scale.x = -1
 		floor_checker.position.x = -15
-		attack_hitbox.scale.x = -1 # Flip Hitbox Left
+		attack_hitbox.scale.x = -1 
 
 func perform_jump():
 	if jump_cooldown_timer > 0: return
@@ -181,55 +247,50 @@ func perform_jump():
 	current_state = State.JUMP
 	jump_cooldown_timer = JUMP_COOLDOWN_TIME
 
-# --- FIX 3: RELIABLE ATTACK LOGIC ---
 func start_random_attack():
 	is_attacking = true
 	current_state = State.ATTACK
 	
-	# 1. Face player
 	var dir = global_position.direction_to(player.global_position).x
 	face_direction(dir)
 	
-	# 2. Play Anim
 	var attack_id = (randi() % 3) + 1 
 	var anim_name = "Attack" + str(attack_id)
 	play_anim(anim_name)
 	
-	# 3. Windup
 	await get_tree().create_timer(0.3).timeout
 	
-	# 4. TURN ON HITBOX
+	# Check if stunned during windup
+	if current_state != State.ATTACK: return
+	
 	attack_hitbox.monitoring = true
 	
-	# --- THE MISSING FIX ---
-	# Wait 1 frame for Godot to find the player
 	await get_tree().physics_frame
 	
-	# Manually hit anyone who is ALREADY inside
 	if attack_hitbox.has_overlapping_bodies():
 		for body in attack_hitbox.get_overlapping_bodies():
-			# Call the damage function directly!
 			_on_attack_hitbox_body_entered(body)
-	# -----------------------
 	
-	# 5. Active Frames
 	await get_tree().create_timer(0.2).timeout
 	
-	# 6. Turn Off
 	attack_hitbox.monitoring = false
 	
-	# 7. Recovery
 	await get_tree().create_timer(0.5).timeout
 	
-	is_attacking = false
-	current_state = State.CHASE
-func play_anim(anim_name):
-	if sprite.animation != anim_name:
-		sprite.play(anim_name)
+	if current_state == State.ATTACK:
+		is_attacking = false
+		current_state = State.CHASE
 
-# --- DAMAGE SIGNAL ---
+func play_anim(anim_name):
+	if sprite.sprite_frames.has_animation(anim_name):
+		if sprite.animation != anim_name:
+			sprite.play(anim_name)
+	else:
+		# Useful debug to see if you are missing "Hurt" or "Death"
+		print("Missing Animation: ", anim_name)
+
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
-	if body.name == "Player": # Or body.is_in_group("Player")
+	if body.name == "Player": 
 		if body.has_method("take_damage"):
-		   # Deal 10 damage, pass enemy position for knockback calculation
-			body.take_damage(10, global_position) 
+			body.take_damage(10, global_position)
+			

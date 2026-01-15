@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=4 uid="uid://422hlbgera7l"]
+[gd_scene load_steps=105 format=4 uid="uid://422hlbgera7l"]
 
 [ext_resource type="Script" uid="uid://dtoxsrb1g42jp" path="res://scenes/level_1_1.gd" id="1_1o4ss"]
 [ext_resource type="Texture2D" uid="uid://dn12p8vxck2wd" path="res://assets/sprites/parallax background/plx-1.png" id="1_y2kk7"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://fi1ue5kbfjp8" path="res://scenes/advenemy2.tscn" id="11_ahk6k"]
 [ext_resource type="PackedScene" uid="uid://dq45fj1me7jcy" path="res://scenes/advenemy3_2d.tscn" id="12_u1bgf"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="12_wg750"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="13_u1bgf"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7a3fn"]
 polygon = PackedVector2Array(-6, -8, 8, -8, 8, 5, -6, 5)
@@ -1186,5 +1187,30 @@ zoom = Vector2(2, 2)
 
 [node name="CharacterBody2D2" parent="." instance=ExtResource("12_u1bgf")]
 position = Vector2(203, 43)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("13_u1bgf")
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.003
+offset_right = 60.544
+offset_bottom = 27.0
+value = 100.0
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD/Control"]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 65.0
+offset_bottom = 55.0
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

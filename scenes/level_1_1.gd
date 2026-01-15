@@ -1,9 +1,14 @@
 extends Node2D
 
+@onready var player = $Player
+@onready var hud = $HUD
 
+func _ready():
+	# 1. connect the signals
+	player.health_changed.connect(hud.update_health_ui)
+	# 2. Force an update right now so bars start full
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

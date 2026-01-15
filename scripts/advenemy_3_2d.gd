@@ -8,18 +8,21 @@ const MOVE_SPEED = 100.0
 const MAX_HEALTH = 150     
 
 const SIGHT_RANGE = 800.0
-# INCREASED RANGE: Prevents him from getting stuck on the player's collision box
 const ATTACK_RANGE = 100.0
 
 # Damage Stats
 const DAMAGE_ATK_1 = 15    # Scratch
 const DAMAGE_ATK_2 = 35    # Bite
 const KNOCKBACK_FORCE = 400.0 
+const KNOCKBACK_FRICTION = 600.0
+
 var is_biting_active = false  # The Safety Switch
-enum State { IDLE, CHASE, ATTACK, DIE }
+
+# Added STUNNED state
+enum State { IDLE, CHASE, ATTACK, STUNNED, DIE }
 var current_state = State.IDLE
 var current_health = MAX_HEALTH
-var is_dying = false
+var stun_duration = 0.0
 
 # ==============================================================================
 # 2. REFERENCES
@@ -34,6 +37,7 @@ var is_dying = false
 
 func _ready():
 	player = get_parent().get_node_or_null("Player")
+	current_health = MAX_HEALTH
 	
 	# KEEP IT ON FOREVER!
 	attack_hitbox_2.monitoring = true 
@@ -50,7 +54,9 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
-	if is_dying:
+	# Dead physics (slide to stop)
+	if current_state == State.DIE:
+		velocity.x = move_toward(velocity.x, 0, KNOCKBACK_FRICTION * delta)
 		move_and_slide()
 		return
 
@@ -68,6 +74,8 @@ func _physics_process(delta):
 		State.ATTACK:
 			# Stop moving while attacking
 			pass 
+		State.STUNNED:
+			process_stunned_state(delta)
 	
 	move_and_slide()
 
@@ -90,7 +98,6 @@ func process_chase_state():
 	var dir_to_player = global_position.direction_to(player.global_position).x
 	
 	# --- 1. ATTACK CHECK ---
-	# If we are close enough, BITE!
 	if dist <= ATTACK_RANGE:
 		decide_attack() 
 		return
@@ -98,18 +105,22 @@ func process_chase_state():
 	# --- 2. MOVEMENT LOGIC ---
 	face_direction(dir_to_player)
 	
-	# We ONLY check for cliffs (falling to death).
-	# We DO NOT check for walls. If he hits a wall, he will push against it.
+	# Only check for cliffs
 	var is_at_edge = is_on_floor() and not floor_checker.is_colliding()
 	
 	if is_at_edge:
-		# Stop! Don't fall off the ledge.
 		velocity.x = 0
 		play_anim("Idle")
 	else:
-		# NO WALL CHECKS HERE. Just Run.
 		velocity.x = dir_to_player * MOVE_SPEED
 		play_anim("Run")
+
+func process_stunned_state(delta):
+	velocity.x = move_toward(velocity.x, 0, KNOCKBACK_FRICTION * delta)
+	stun_duration -= delta
+	if stun_duration <= 0:
+		current_state = State.CHASE
+
 # ==============================================================================
 # 5. ATTACK FUNCTIONS
 # ==============================================================================
@@ -131,38 +142,27 @@ func start_scratch_attack():
 	play_anim("Attack1")
 	await get_tree().create_timer(0.3).timeout
 	
+	# Check if stunned during windup
+	if current_state != State.ATTACK: return
+	
 	# 1. Turn on
 	attack_hitbox_1.monitoring = true
 	
-	# 2. DEBUG: Print the settings to the console
-	print("--- DEBUG TAIL WHIP ---")
-	print("Hitbox Name: ", attack_hitbox_1.name)
-	print("Monitoring On? ", attack_hitbox_1.monitoring)
-	print("Collision Mask (What layers it sees): ", attack_hitbox_1.collision_mask)
-	print("Position: ", attack_hitbox_1.global_position)
-	print("Bodies inside before wait: ", attack_hitbox_1.get_overlapping_bodies().size())
-	
-	# 3. Wait for Physics
+	# 2. Manual Hit Check (Physics Bypass)
 	await get_tree().physics_frame
-	
-	# 4. Check again
 	var bodies = attack_hitbox_1.get_overlapping_bodies()
-	print("Bodies inside AFTER wait: ", bodies.size())
 	
 	if bodies.size() > 0:
 		for body in bodies:
-			print("Found: ", body.name)
 			_on_attack_hitbox_1_body_entered(body)
-	else:
-		print("!!! HITBOX IS EMPTY !!!")
 		
 	# Cleanup
 	await get_tree().create_timer(0.2).timeout
 	attack_hitbox_1.monitoring = false
-	print("--- END DEBUG ---")
 	
 	await get_tree().create_timer(0.5).timeout
-	return_to_chase()
+	if current_state == State.ATTACK:
+		return_to_chase()
 
 func start_heavy_bite():
 	play_anim("Attack2")
@@ -173,85 +173,99 @@ func start_heavy_bite():
 	await get_tree().create_timer(1.0).timeout
 	modulate = Color.WHITE
 	
-	# --- THE MATH CHECK (Physics Engine Bypass) ---
-	# We rely on raw distance. No collision shapes needed.
+	# Check if stunned during windup
+	if current_state != State.ATTACK: return
 	
+	# --- THE MATH CHECK (Physics Engine Bypass) ---
 	if player != null:
-		# 1. Where is the mouth?
 		var mouth_pos = attack_hitbox_2.global_position
-		
-		# 2. Where is the player?
 		var player_pos = player.global_position
-		
-		# 3. Calculate distance (Pixel distance)
 		var distance = mouth_pos.distance_to(player_pos)
 		
-		print(">>> DISTANCE CHECK: Player is ", distance, " pixels away.")
+		# print(">>> DISTANCE CHECK: Player is ", distance, " pixels away.")
 		
-		# 4. If close enough (80 pixels is a good bite range), apply pain.
-		# You can increase 80.0 to 100.0 if it feels too short.
 		if distance < 100.0:
-			print(">>> MATH SAYS HIT! Applying Damage.")
 			if player.has_method("take_damage"):
 				player.take_damage(DAMAGE_ATK_2, global_position)
 	
-	# -----------------------------------------------
 	if get_tree() == null: 
 		return
 	# Recovery
 	await get_tree().create_timer(1.0).timeout
-	return_to_chase()
+	if current_state == State.ATTACK:
+		return_to_chase()
 
 func return_to_chase():
-	if not is_dying:
+	if current_state != State.DIE:
 		current_state = State.CHASE
 
 # ==============================================================================
 # 6. HITBOX SIGNALS
 # ==============================================================================
 
-# SIGNAL 1: Scratch (Standard Damage)
 func _on_attack_hitbox_1_body_entered(body: Node2D) -> void:
-	print("Hit something: ", body.name) # DEBUG PRINT
-	if body.name == "Player": # Or body.is_in_group("Player")
+	if body.name == "Player": 
 		if body.has_method("take_damage"):
-		   # Deal 10 damage, pass enemy position for knockback calculation
 			body.take_damage(DAMAGE_ATK_1, global_position) 
 
-# SIGNAL 2: Bite (Damage + Knockback)
-# MAKE SURE THIS IS CONNECTED IN NODE TAB!
+# Bite Signal (Unused but kept for safety if Math Check fails)
 func _on_attack_hitbox_2_body_entered(body):
-	# 1. CHECK THE SWITCH
-	if is_biting_active == false:
-		return # Ignore collisions if we aren't biting right now
-		
-	# 2. DAMAGE LOGIC
+	if is_biting_active == false: return 
 	if body.has_method("take_damage"):
-		print(">>> CRUNCH! Bit the player!")
 		body.take_damage(DAMAGE_ATK_2, global_position)
-		
-		# Turn off immediately so we don't hit 60 times a second
 		is_biting_active = false
+
 # ==============================================================================
-# 7. HELPERS
+# 7. HELPERS & DAMAGE
 # ==============================================================================
 
-func take_damage(amount, _attacker_pos = Vector2.ZERO):
-	if is_dying: return
+# Updated Damage Function with Launch Logic
+func take_damage(amount: int, knockback_source_pos: Vector2 = Vector2.ZERO, custom_velocity: Vector2 = Vector2.ZERO) -> void:
+	if current_state == State.DIE: return
+
+	# 1. Take Damage
 	current_health -= amount
-	modulate = Color.RED
-	await get_tree().create_timer(0.1).timeout
-	modulate = Color.WHITE
+	print("Beast Hit! HP:", current_health)
+	
+	# 2. Apply Velocity (BEFORE checking death)
+	if custom_velocity != Vector2.ZERO:
+		# Uppercut / Special Launch
+		velocity = custom_velocity
+		stun_duration = 1.2
+	else:
+		# Normal Hit
+		stun_duration = 0.5
+		if knockback_source_pos != Vector2.ZERO:
+			var dir = (global_position - knockback_source_pos).normalized()
+			velocity.x = dir.x * KNOCKBACK_FORCE
+			velocity.y = -150 
+	
+	# 3. Check Death
 	if current_health <= 0:
 		die()
+		return
+		
+	# 4. Enter Stun
+	current_state = State.STUNNED
+	# Turn off hitboxes so he doesn't hurt you while stunned
+	attack_hitbox_1.monitoring = false
+	
+	modulate = Color.RED
+	play_anim("Hurt") # Make sure you have a 'Hurt' animation!
+	await get_tree().create_timer(0.1).timeout
+	modulate = Color.WHITE
 
 func die():
-	is_dying = true
+	current_state = State.DIE
 	velocity.x = 0
-	attack_hitbox_1.monitoring = false
-	attack_hitbox_2.monitoring = false
+	attack_hitbox_1.set_deferred("monitoring", false)
+	attack_hitbox_2.set_deferred("monitoring", false)
 	play_anim("Die")
-	await get_tree().create_timer(1.5).timeout
+	
+	# Disable collision
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+	await get_tree().create_timer(2.0).timeout
 	queue_free()
 
 func can_see_player():
@@ -261,34 +275,23 @@ func can_see_player():
 	return true
 
 func play_anim(anim_name):
-	if sprite.animation != anim_name:
-		sprite.play(anim_name)
+	if sprite.sprite_frames.has_animation(anim_name):
+		if sprite.animation != anim_name:
+			sprite.play(anim_name)
 
-# --- SAFE DIRECTION FLIPPING ---
-# This version does NOT hardcode positions. It trusts your Editor placement.
 func face_direction(dir):
 	if dir > 0:
-		# Face Right
 		sprite.flip_h = false
 		wall_checker.scale.x = 1
-		
-		# Ensure hitboxes point right
 		attack_hitbox_1.scale.x = 1
 		attack_hitbox_2.scale.x = 1
-		
-		# Flip the X position to be Positive (Right side)
 		wall_checker.position.x = abs(wall_checker.position.x)
 		floor_checker.position.x = abs(floor_checker.position.x)
 		
 	elif dir < 0:
-		# Face Left
 		sprite.flip_h = true
 		wall_checker.scale.x = -1
-		
-		# Ensure hitboxes point left
 		attack_hitbox_1.scale.x = -1
 		attack_hitbox_2.scale.x = -1
-		
-		# Flip the X position to be Negative (Left side)
 		wall_checker.position.x = -abs(wall_checker.position.x)
 		floor_checker.position.x = -abs(floor_checker.position.x)

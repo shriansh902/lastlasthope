@@ -8,26 +8,40 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var invisibility_timer: Timer = %"Invisibility timer"
 @onready var healing_timer: Timer = %"Healing timer"
+@onready var attack_hitbox: Area2D = $AttackHitbox
 # --- NEW HEALTH VARIABLES ---
 signal health_changed(current, max)
 signal player_died
 
 @export var max_health: int = 100
 var current_health: int = 100
-
+var is_hitbox_active: bool = false
 # Knockback handling
 var knockback_vector: Vector2 = Vector2.ZERO
 const KNOCKBACK_FORCE: float = 300.0
 const KNOCKBACK_FRICTION: float = 5.0
 # ----------------------------
-
-enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing, HURT, DEATH}
+var combo_count: int = 0
+var combo_window_timer: float = 0.0
+const COMBO_WINDOW_MAX: float = 1.0
+var block_cooldown_timer: float = 0.0
+const BLOCK_COOLDOWN_MAX: float = 2.0
+var is_invincible: bool = false
+enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing, HURT, DEATH, ATTACK_COMBO, ATTACK_UP, ATTACK_DOWN, BLOCK, STINGER}
 var ActiveState = STATE.FALL
 var can_double_jump = true
 var can_heal = true
 var facingDir = 1.0
+# DICTIONARY MAPPING: "Animation Name Partial String": [List of Hit Frames]
+# We check if the animation name *contains* these keys.
+var attack_data = {
+	"AttackStab": [3, 4],      # Example: Frames 2 and 3 are the thrust
+	"AttackOver": [3, 4],         # Example: Frame 4 is the smash
+	"AttackMain": [3, 4],   # Example: The swing lasts 3 frames
+}
+var LvNo = 2
 
-var LvNo = 3
+
 var fff = false
 
 const  InitialVelocity = 150
@@ -46,13 +60,24 @@ var UnlockPulseHorizontal = false
 var UnlockPulseCircular = false
 var UnlockHealing = false
 var UnlockElementInfusion = false
-
+var UnlockClone = false
+var UnlockStunSlow = false
+var current_attack_damage: int = 10
+var hit_enemies: Array = []
 func _ready() -> void:
 	current_health = max_health
 	start_step_process(ActiveState)
 	ledge_climb_ray_cast.add_exception(self)
 	GameEvents.level_updated.connect(_on_level_signal_received)
 	health_changed.emit(current_health, max_health)
+	attack_hitbox.monitoring = true
+	attack_hitbox.monitorable = true
+	is_hitbox_active = false
+	if not attack_hitbox.body_entered.is_connected(_on_attack_hitbox_body_entered):
+		attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
+	if not animated_sprite_2d.frame_changed.is_connected(_on_frame_changed):
+		animated_sprite_2d.frame_changed.connect(_on_frame_changed)
+	
 	GameEvents.change_character_sprite.connect(on_sprite_changed)
 
 func on_sprite_changed(l):
@@ -80,22 +105,39 @@ func heal_player(amount: int):
 	health_changed.emit(current_health, max_health)
 
 # This is the "Interface" function your enemies will call
-func take_damage(amount: int, knockback_source_pos: Vector2 = Vector2.ZERO) -> void:
+# In character_body_2d.gd
+
+# CHANGE: Add ", custom_velocity: Vector2 = Vector2.ZERO" to the end
+func take_damage(amount: int, knockback_source_pos: Vector2 = Vector2.ZERO, custom_velocity: Vector2 = Vector2.ZERO) -> void:
 	if ActiveState == STATE.DEATH or ActiveState == STATE.INVISIBLE:
-		return # Don't take damage if dead or invisible
+		return 
+	if ActiveState == STATE.BLOCK and is_invincible:
+		return
+		
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
 	health_changed.emit(current_health, max_health)
+	
 	if current_health <= 0:
 		start_step_process(STATE.DEATH)
 	else:
-		if knockback_source_pos != Vector2.ZERO:
+		# --- NEW LOGIC START ---
+		if custom_velocity != Vector2.ZERO:
+			# 1. If Enemy sent a Smash Vector, use it!
+			# We set the knockback vector directly to the incoming velocity
+			knockback_vector = custom_velocity
+			
+			# Apply the Y velocity immediately so the player jumps up
+			velocity.y = custom_velocity.y
+			
+		elif knockback_source_pos != Vector2.ZERO:
+			# 2. Standard Knockback Logic
 			var dir = (global_position - knockback_source_pos).normalized()
 			knockback_vector = dir * KNOCKBACK_FORCE
-			# Push up slightly so they don't get stuck on floor friction
 			knockback_vector.y = -200 
+		# --- NEW LOGIC END ---
+			
 		start_step_process(STATE.HURT)
-
 func start_step_process(ToState : STATE):
 	var previous = ActiveState
 	ActiveState = ToState
@@ -164,7 +206,54 @@ func start_step_process(ToState : STATE):
 			
 		STATE.InvisToNormal:
 			animated_sprite_2d.play_backwards("%d_Invis" % LvNo)
+			
+		STATE.ATTACK_COMBO:
+			setup_attack(10)
+			
+			velocity.x = 0
+			if combo_window_timer > 0:
+				combo_count +=1
+			else:
+				combo_count = 1
+			if combo_count > 3:
+				combo_count = 1
+			match combo_count:
+				1:
+					animated_sprite_2d.play("%d_AttackStab" % LvNo)
+				2:
+					animated_sprite_2d.play("%d_AttackOver" % LvNo)
+				3:
+					animated_sprite_2d.play("%d_AttackMain" % LvNo)
+			
+				
+		STATE.ATTACK_UP:
+			setup_attack(15)
+			animated_sprite_2d.play("%d_AttackMain" % LvNo)
+			velocity.y = JumpVelocity * 1.5
+			
+		STATE.ATTACK_DOWN:
+			setup_attack(15)
+			animated_sprite_2d.play("%d_AttackOver" % LvNo)
+			if not is_on_floor():
+				velocity.y = 800
+			else:
+				velocity.x = 0
+				
+		STATE.BLOCK:
+			velocity.x = 0
+			is_invincible = true
+			animated_sprite_2d.play("%d_Block" % LvNo)
+		
+		STATE.STINGER:
+			setup_attack(5)
+			animated_sprite_2d.play("%d_AttackStab" % LvNo)
+			
+			
 func current_process(delta: float):
+	if combo_window_timer > 0:
+		combo_window_timer -= delta
+	if block_cooldown_timer > 0:
+		block_cooldown_timer -= delta
 	match ActiveState:
 		STATE.HURT:
 			velocity.x = knockback_vector.x
@@ -177,6 +266,7 @@ func current_process(delta: float):
 			velocity.y += Gravity * delta
 		STATE.FALL:
 			velocity.y = move_toward(velocity.y , InitialVelocity, delta * Gravity)
+			check_attack_inputs()
 			Movement()
 			if is_on_floor():
 				start_step_process(STATE.WALK)
@@ -190,7 +280,8 @@ func current_process(delta: float):
 					start_step_process(STATE.GLIDE)
 			elif is_input_toward_facing() and is_ledge() and is_space():
 				start_step_process(STATE.WALL_CLIMB)
-
+			
+		
 		STATE.WALK:
 			
 			if Input.get_axis("Left","Right"):
@@ -212,6 +303,7 @@ func current_process(delta: float):
 			elif Input.is_action_just_pressed("invisible"):
 				if UnlockInvisibility == true:
 					start_step_process(STATE.INVISIBLE)
+			check_attack_inputs()
 			Movement()
 			
 		STATE.SIT:
@@ -283,11 +375,49 @@ func current_process(delta: float):
 		STATE.InvisToNormal:
 			if Input.is_action_just_pressed("Left") or Input.is_action_just_pressed("Right"):
 				start_step_process(STATE.WALK)
+		
+		STATE.ATTACK_COMBO:
+			velocity.x = move_toward(velocity.x, 0, 500 * delta)
+			velocity.y = move_toward(velocity.y , InitialVelocity, delta * Gravity)
+			if not animated_sprite_2d.is_playing():
+				combo_window_timer = COMBO_WINDOW_MAX
+				end_attack_state(STATE.WALK)
+		
+		STATE.ATTACK_UP:
+			velocity.y = move_toward(velocity.y , InitialVelocity, delta * Gravity)
+			Movement()
+			if  not animated_sprite_2d.is_playing():
+				end_attack_state(STATE.FALL)
+		
+		STATE.ATTACK_DOWN:
+			if not is_on_floor():
+				velocity.y = 800
+			else:
+				velocity.y = 0
+				velocity.x = 0
+			if not animated_sprite_2d.is_playing():
+				end_attack_state(STATE.WALK)
+		
+		STATE.BLOCK:
+			velocity.x = 0
+			velocity.y += Gravity * delta
+			if not animated_sprite_2d.is_playing():
+				is_invincible = false
+				end_attack_state(STATE.WALK)
+		
+		STATE.STINGER:
+			velocity.x = facingDir * 600
+			velocity.y = 0
+			if not animated_sprite_2d.is_playing():
+				velocity.x = 0
+				end_attack_state(STATE.WALK)
+			
 func Movement() -> void:
 	var input = signf(Input.get_axis("Left","Right"))
 	if input:
 		animated_sprite_2d.flip_h = input < 0
 		facingDir = input
+		attack_hitbox.scale.x = input
 		ledge_climb_ray_cast.position.x = input * absf(ledge_climb_ray_cast.position.x)
 		ledge_climb_ray_cast.target_position.x = input * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
@@ -316,3 +446,103 @@ func _on_invisibility_timer_timeout() -> void:
 
 func _on_healing_timer_timeout() -> void:
 	can_heal = true
+
+func check_attack_inputs() -> void:
+	# Only attack if cooldowns allow it
+	if Input.is_action_just_pressed("Attack"):
+		var input_x = signf(Input.get_axis("Left", "Right"))
+		
+		# 1. BLOCKING (Holding "Back" + Attack)
+		# If input is opposite to facing direction (e.g. Facing Right(1), Pressing Left(-1))
+		if input_x != 0 and input_x != facingDir:
+			if block_cooldown_timer <= 0:
+				start_step_process(STATE.BLOCK)
+			else:
+				# Optional: Play a "failed block" sound or feedback here
+				print("Block on cooldown!")
+			return
+		if input_x == facingDir and input_x != 0:
+			start_step_process(STATE.STINGER)
+			return
+		# 2. UPPERCUT (Holding Up + Attack)
+		if Input.is_action_pressed("Up"):
+			start_step_process(STATE.ATTACK_UP)
+			return
+
+		# 3. SLAM (Holding Down + Attack)
+		if Input.is_action_pressed("Down"):
+			start_step_process(STATE.ATTACK_DOWN)
+			return
+
+		# 4. BASIC COMBO (Neutral Attack)
+		start_step_process(STATE.ATTACK_COMBO)
+
+
+# Inside character_body_2d.gd
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if not is_hitbox_active: return
+	if body == self: return
+	if body in hit_enemies: return
+	
+	if body.has_method("take_damage"):
+		var special_impulse = Vector2.ZERO
+		
+		# DEBUG: Print the current state to the console
+		print("HIT REGISTERED! Current State ID: ", ActiveState)
+		
+		if ActiveState == STATE.ATTACK_UP:
+			print(">>> UPPERCUT DETECTED! Launching Enemy!")
+			special_impulse = Vector2(facingDir * 100, -800) # Increased to -800 for better launch
+		else:
+			print(">>> Normal Hit (Not Uppercut)")
+		body.take_damage(current_attack_damage, global_position, special_impulse)
+		hit_enemies.append(body)
+# ==============================================================================
+# HELPER FUNCTIONS (Add these to the bottom of your script)
+# ==============================================================================
+
+func setup_attack(damage: int):
+	# 1. Stop movement (unless Stinger overrides it later)
+	velocity.x = 0 
+	
+	# 2. Set the damage for this specific move
+	current_attack_damage = damage
+	
+	# 3. Clear the list so we can hit fresh targets
+	hit_enemies.clear() 
+	
+
+func end_attack_state(next_state = STATE.WALK):
+	# 1. Turn OFF the hitbox immediately
+	print("Hitbox DISABLED. Attack ended.")
+	is_hitbox_active = false 
+	
+	# 2. Reset combo window (give player 1 second to continue combo)
+	combo_window_timer = 1.0 
+	
+	# 3. Return to normal movement
+	start_step_process(next_state)
+
+func _on_frame_changed():
+	var anim_name = animated_sprite_2d.animation
+	var current_frame = animated_sprite_2d.frame
+	var active_hit_frames = []
+	for key in attack_data.keys():
+		if key in anim_name:
+			active_hit_frames = attack_data[key]
+			break
+			
+	if current_frame in active_hit_frames:
+		# LOGIC GATE: OPEN
+		if not is_hitbox_active:
+			is_hitbox_active = true
+			print("!!! HIT FRAME ACTIVE !!!")
+			
+			# NOW this will work because monitoring was never turned off!
+			if attack_hitbox.has_overlapping_bodies():
+				for body in attack_hitbox.get_overlapping_bodies():
+					_on_attack_hitbox_body_entered(body)
+	else:
+		# LOGIC GATE: CLOSED
+		is_hitbox_active = false

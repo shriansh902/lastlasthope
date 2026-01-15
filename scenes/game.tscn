@@ -1,4 +1,4 @@
-[gd_scene load_steps=390 format=4 uid="uid://dcd3a1kgpaodk"]
+[gd_scene load_steps=389 format=4 uid="uid://dcd3a1kgpaodk"]
 
 [ext_resource type="Script" uid="uid://dri33ujkgnvhg" path="res://scripts/level0.gd" id="1_eky20"]
 [ext_resource type="Texture2D" uid="uid://bi1b6qrhm5yxd" path="res://assets/sprites/scifi/32x32/scifi_boxes_1a1a.png" id="1_p4npv"]
@@ -112,7 +112,6 @@
 [ext_resource type="PackedScene" uid="uid://cg0n3x0wikm1i" path="res://scenes/boss0.tscn" id="109_473mq"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="112_eky20"]
 [ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="112_fsry6"]
-[ext_resource type="PackedScene" uid="uid://fi1ue5kbfjp8" path="res://scenes/advenemy2.tscn" id="113_eky20"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="114_o3ulk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7fux8"]
@@ -18984,13 +18983,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HealthBar" type="ProgressBar" parent="HUD/Control"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.003
-offset_right = 60.544
-offset_bottom = 27.0
-value = 100.0
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="StaminaBar" type="ProgressBar" parent="HUD/Control"]
 layout_mode = 0
@@ -19003,3 +18999,4 @@ offset_bottom = 55.0
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(160.59009, -45.160034)
 zoom = Vector2(2, 2)
+position_smoothing_enabled = true

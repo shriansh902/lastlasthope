@@ -1,6 +1,7 @@
 extends Node2D
 
-@onready var player = $Player
+@onready var player: CharacterBody2D = $Player
+
 @onready var hud = $HUD
 
 func _ready():

@@ -56,8 +56,6 @@ var UnlockDoubleJump = true
 var UnlockGlide = false
 
 var UnlockInvisibility = true
-
-var UnlockEnvironmentPhasing = false
 var UnlockPulseHorizontal = false
 var UnlockPulseCircular = false
 var UnlockHealing = false
@@ -70,6 +68,7 @@ func _ready() -> void:
 	current_health = max_health
 	start_step_process(ActiveState)
 	ledge_climb_ray_cast.add_exception(self)
+	GameEvents.level_updated.connect(_on_level_signal_received)
 	health_changed.emit(current_health, max_health)
 	attack_hitbox.monitoring = true
 	attack_hitbox.monitorable = true
@@ -84,8 +83,13 @@ func _ready() -> void:
 func on_sprite_changed(l):
 	LvNo = l
 
+func _on_level_signal_received(new_lv: int):
+	LvNo = new_lv
+	
 func _physics_process(delta: float) -> void:
-	current_process(delta)
+	current_process(delta) 
+	if Input.is_action_just_pressed("elements"):
+		LvNo+= 1
 	$Label.text = "State: %s" % [STATE.keys()[ActiveState]]
 	if Input.is_action_just_pressed("Heal") and can_heal == true:
 		if current_health < max_health:
@@ -363,6 +367,7 @@ func current_process(delta: float):
 				start_step_process(STATE.WALK)
 				
 		STATE.INVISIBLE:
+			Movement()
 			if Input.is_action_just_pressed("Heal"):
 				if UnlockHealing == true:
 					$sp_animations.play("sphere3*")

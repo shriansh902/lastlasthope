@@ -79,6 +79,10 @@ func _ready() -> void:
 	if not animated_sprite_2d.frame_changed.is_connected(_on_frame_changed):
 		animated_sprite_2d.frame_changed.connect(_on_frame_changed)
 	
+	GameEvents.change_character_sprite.connect(on_sprite_changed)
+
+func on_sprite_changed(l):
+	LvNo = l
 
 func _physics_process(delta: float) -> void:
 	current_process(delta)
@@ -159,6 +163,7 @@ func start_step_process(ToState : STATE):
 
 		STATE.JUMP:
 			$CollisionShape2D/collisionchanger.play("RESET")
+			$Node2D/Jump.play()
 			animated_sprite_2d.play("%d_Jump" % LvNo)
 			velocity.y = JumpVelocity
 			coyote.stop()
@@ -167,6 +172,7 @@ func start_step_process(ToState : STATE):
 			animated_sprite_2d.play("%d_Roll" % LvNo)
 			velocity.y = DoubleJumpVelocity
 			can_double_jump = false
+			$Node2D/Doublejump.play()
 			
 		STATE.GLIDE:
 			if cooldown_glide.time_left > 0:

@@ -36,6 +36,8 @@
 [ext_resource type="Texture2D" uid="uid://c85nsaygmeoll" path="res://assets/sprites/CharacterPack-Version1/120x80_PNGSheets/Run.png" id="28_teyxv"]
 [ext_resource type="Texture2D" uid="uid://qsehvnar5maw" path="res://assets/sprites/CharacterPack-Version1/120x80_PNGSheets/Character-Armor-Invisible.png" id="30_teyxv"]
 [ext_resource type="Texture2D" uid="uid://5wj5rtg7txxm" path="res://assets/sprites/CharacterPack-Version1/120x80_PNGSheets/Hanging.png" id="31_q7f82"]
+[ext_resource type="AudioStream" uid="uid://bmrlu111makx8" path="res://assets/sprites/audio/jump.wav" id="36_m8ak6"]
+[ext_resource type="AudioStream" uid="uid://0fwo3x1fchpt" path="res://assets/sprites/audio/Doublejump.wav" id="37_xvfxd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1kp85"]
 radius = 6.0
@@ -2642,11 +2644,23 @@ one_shot = true
 unique_name_in_owner = true
 wait_time = 5.0
 
+<<<<<<< HEAD
 [node name="AttackHitbox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="AttackHitbox"]
 position = Vector2(22.8125, 0)
 shape = SubResource("RectangleShape2D_ufs60")
+=======
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Jump" type="AudioStreamPlayer" parent="Node2D"]
+stream = ExtResource("36_m8ak6")
+bus = &"SFX_bus"
+
+[node name="Doublejump" type="AudioStreamPlayer" parent="Node2D"]
+stream = ExtResource("37_xvfxd")
+bus = &"SFX_bus"
+>>>>>>> e44722c3d3fee8a5ba83955597c32b7b0705af2d
 
 [connection signal="timeout" from="Invisibility timer" to="." method="_on_invisibility_timer_timeout"]
 [connection signal="timeout" from="Healing timer" to="." method="_on_healing_timer_timeout"]

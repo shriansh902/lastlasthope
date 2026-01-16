@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bih1t7k85jt5g"
+path="res://.godot/imported/Bipedal Mech.mp3-41ebd9589d010748b59daf2a713f31da.mp3str"
+
+[deps]
+
+source_file="res://assets/sprites/audio/Bipedal Mech.mp3"
+dest_files=["res://.godot/imported/Bipedal Mech.mp3-41ebd9589d010748b59daf2a713f31da.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,8 +1,9 @@
-[gd_scene load_steps=217 format=3 uid="uid://dyb173mg0tuj0"]
+[gd_scene load_steps=227 format=3 uid="uid://dyb173mg0tuj0"]
 
 [ext_resource type="Texture2D" uid="uid://cjtffct0h2tia" path="res://assets/sprites/Assets/01.png" id="1_3jkjg"]
 [ext_resource type="Texture2D" uid="uid://c36h573ah5j0f" path="res://assets/sprites/Assets/00.png" id="2_oq2r2"]
 [ext_resource type="Texture2D" uid="uid://dap4mnwcfpeg2" path="res://assets/sprites/Assets/1761.png" id="3_b3n3x"]
+[ext_resource type="Texture2D" uid="uid://cyc6r3hqix8gd" path="res://shriansh/electro-shock.png" id="3_imkxw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3eowr"]
 atlas = ExtResource("1_3jkjg")
@@ -215,6 +216,42 @@ region = Rect2(448, 128, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ri43v"]
 atlas = ExtResource("1_3jkjg")
 region = Rect2(512, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnn2l"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(0, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3107"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hp1x"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(256, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc5vr"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(384, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qua2q"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(512, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ianjb"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(640, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30pwl"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(768, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg2qi"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(896, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72smm"]
+atlas = ExtResource("3_imkxw")
+region = Rect2(1024, 0, 128, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jrdd6"]
 atlas = ExtResource("1_3jkjg")
@@ -1040,6 +1077,38 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_mnn2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3107")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hp1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yc5vr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qua2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ianjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30pwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fg2qi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72smm")
+}],
+"loop": false,
+"name": &"new_animation",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jrdd6")
 }, {
 "duration": 1.0,
@@ -1559,4 +1628,6 @@ animations = [{
 
 [node name="sp_animations" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_wifjv")
-animation = &"sphere3*"
+animation = &"new_animation"
+frame = 8
+frame_progress = 1.0

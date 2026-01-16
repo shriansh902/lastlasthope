@@ -4596,6 +4596,7 @@ size = Vector2(26, 88)
 height = 72.0
 
 [node name="under_water_1(c)" type="Node2D"]
+position = Vector2(-19, 8)
 script = ExtResource("1_2n2ca")
 
 [node name="TileMap" type="Node2D" parent="."]

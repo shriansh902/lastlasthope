@@ -76,7 +76,9 @@ func _update_button_display(button, action):
 
 func _on_armour_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		GameEvents.level_updated.emit(3) # Level 3: Armor
+		sword.button_pressed = true
+		GameEvents.level_updated.emit(3) 
+		# Level 3: Armor
 	else:
 		GameEvents.level_updated.emit(2) # Fall back to Level 2: Sword
 

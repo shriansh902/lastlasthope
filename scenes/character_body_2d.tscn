@@ -1,4 +1,4 @@
-[gd_scene load_steps=480 format=3 uid="uid://b5qcitgtpdkdy"]
+[gd_scene load_steps=482 format=3 uid="uid://b5qcitgtpdkdy"]
 
 [ext_resource type="Script" uid="uid://y6jcqrh0hvfr" path="res://scenes/character_body_2d.gd" id="1_dd465"]
 [ext_resource type="Texture2D" uid="uid://lwkddhke0n5" path="res://assets/sprites/CharacterPack-Version1/Character-No-Weapon/Character-NoWeapon-Rolling-No-Up.png" id="2_4sjlk"]
@@ -58,6 +58,8 @@
 [ext_resource type="AudioStream" uid="uid://kb7o8h4edx5f" path="res://shriansh/Wood Land.ogg" id="46_ipx4o"]
 [ext_resource type="AudioStream" uid="uid://bde1t62b4g115" path="res://shriansh/Stone Jump.ogg" id="47_aiyo0"]
 [ext_resource type="AudioStream" uid="uid://cfktkst4js7qt" path="res://assets/sprites/audio/Stone Run 1.ogg" id="48_acjr4"]
+[ext_resource type="Texture2D" uid="uid://bgja5vb3crc6b" path="res://assets/sprites/button assets/Invisibility.png" id="59_y0ehx"]
+[ext_resource type="Texture2D" uid="uid://bfq7cygrgeav3" path="res://assets/sprites/button assets/Healing.png" id="60_7mmlk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1kp85"]
 radius = 6.0
@@ -3504,6 +3506,16 @@ bus = &"SFX_bus"
 parameters/looping = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Invisibility" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(88, -6)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("59_y0ehx")
+
+[node name="Healing" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(88, -27)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("60_7mmlk")
 
 [connection signal="timeout" from="Invisibility timer" to="." method="_on_invisibility_timer_timeout"]
 [connection signal="timeout" from="Healing timer" to="." method="_on_healing_timer_timeout"]

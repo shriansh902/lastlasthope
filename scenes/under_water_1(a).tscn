@@ -35,10 +35,7 @@ func _on_button_pressed() -> void:
 
 #code for next scene
 func _on_nextscene_body_entered(body: CharacterBody2D) -> void:
-	$Timer.start()
-	$ColorRect/AnimationPlayer.play(\"new_animation\")
-func _on_timer_timeout() -> void:
-	get_tree().change_scene_to_file(\"res://scenes/underwater_1(b).tscn\")
+	GameEvents.load_scene_with_position(\"res://scenes/underwater_1(b).tscn\", Vector2(-67,-167))
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_472g7"]
@@ -11863,14 +11860,15 @@ rotation = -3.1415925
 scale = Vector2(0.2, 0.2)
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("17_xervj")]
+z_index = 106
 position = Vector2(-383, -101)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
 zoom = Vector2(2.5, 2.5)
 limit_left = -426
-limit_top = -9999926
-limit_right = 1535
-limit_bottom = 10000074
+limit_top = -264
+limit_right = 994
+limit_bottom = 381
 position_smoothing_enabled = true
 
 [node name="Node2D" type="Node2D" parent="."]

@@ -20,7 +20,7 @@ func trigger_splash(x_pos: float) -> void:
 	$Splashing/SplashParticles.emitting = true
 
 
-func _on_metal_body_entered(body: Node2D) -> void:
+func _on_metal_body_entered(body: CharacterBody2D) -> void:
 	$AudioStreamPlayer2D.play()
 
 

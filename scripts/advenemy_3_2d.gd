@@ -7,7 +7,8 @@ const GRAVITY = 980.0
 const MOVE_SPEED = 100.0   
 const MAX_HEALTH = 150     
 
-const SIGHT_RANGE = 800.0
+const SIGHT_RANGE =300
+
 const ATTACK_RANGE = 100.0
 
 # Damage Stats
@@ -262,11 +263,6 @@ func die():
 	attack_hitbox_2.set_deferred("monitoring", false)
 	play_anim("Die")
 	
-	# Disable collision
-	$CollisionShape2D.set_deferred("disabled", true)
-	
-	await get_tree().create_timer(2.0).timeout
-	queue_free()
 
 func can_see_player():
 	if not player: return false

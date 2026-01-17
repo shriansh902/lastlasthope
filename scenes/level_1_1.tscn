@@ -3423,11 +3423,16 @@ shape = SubResource("RectangleShape2D_wg750")
 position = Vector2(1481, 25)
 
 [node name="Player" parent="." instance=ExtResource("12_wg750")]
+z_index = 45
 position = Vector2(2947, -138)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2(19, 5)
+position = Vector2(-196, 14)
 zoom = Vector2(2.5, 2.5)
+limit_left = -254
+limit_top = -629
+limit_right = 3409
+limit_bottom = 273
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("13_u1bgf")

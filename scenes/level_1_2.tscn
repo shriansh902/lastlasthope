@@ -1312,8 +1312,8 @@ size = Vector2(21, 66)
 
 [node name="level1-1" type="Node2D"]
 script = ExtResource("1_mc5ma")
-metadata/_edit_vertical_guides_ = [-606.0, 5204.0]
-metadata/_edit_horizontal_guides_ = [443.0, 132.0]
+metadata/_edit_vertical_guides_ = [-705.0, 5204.0]
+metadata/_edit_horizontal_guides_ = [443.0, 186.0]
 
 [node name="Node2D" type="Node2D" parent="."]
 position = Vector2(2207, -29)
@@ -1371,11 +1371,15 @@ tile_set = SubResource("TileSet_pi2xh")
 position = Vector2(1398, 693)
 
 [node name="Player" parent="." instance=ExtResource("12_w5g5n")]
-position = Vector2(5046, -19)
+position = Vector2(5053, -19)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-24, 0)
 zoom = Vector2(3, 3)
+limit_left = -815
+limit_top = -884
+limit_right = 5250
+limit_bottom = 593
 
 [node name="PointLight2D" type="PointLight2D" parent="Player"]
 position = Vector2(-2, -2.0000057)

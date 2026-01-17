@@ -56,7 +56,7 @@ func _on_button_pressed() -> void:
 	$Control.visible = false
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
-	get_tree().change_scene_to_file("res://scenes/level_1_2.tscn")
+	GameEvents.load_scene_with_position("res://scenes/level_1_2.tscn", Vector2(-705,186))
 
 
 func _on_area_2d_2_body_entered(body: Node2D) -> void:

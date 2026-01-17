@@ -18,12 +18,14 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameEvents="*res://GameEvents.gd"
+ConfigFileHandler="*res://scripts/ConfigFileHandler.gd"
 
 [display]
 
 window/size/viewport_height=740
 window/size/mode=3
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://dmgxw7edtevx0"
 
 [input]
 

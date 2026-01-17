@@ -1,0 +1,18 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://bmi22aha4gd66"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pc8hl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kc6uq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jgi5m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2hbdt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_santn"]
+
+[resource]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_pc8hl")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_kc6uq")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_jgi5m")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_2hbdt")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_santn")

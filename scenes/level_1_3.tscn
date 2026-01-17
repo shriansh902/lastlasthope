@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://dp8ijv5ayyg8i"]
+[gd_scene load_steps=46 format=4 uid="uid://dp8ijv5ayyg8i"]
 
 [ext_resource type="PackedScene" uid="uid://v05o5qv0rfbn" path="res://scenes/deathzone.tscn" id="1_eiwb3"]
 [ext_resource type="Script" uid="uid://cjsm8rpfhanou" path="res://scenes/level_1_3.gd" id="1_gt6sa"]
@@ -3479,11 +3479,6 @@ _data = {
 [sub_resource type="Animation" id="Animation_rycfk"]
 length = 0.001
 
-[sub_resource type="Animation" id="Animation_fe8l3"]
-resource_name = "new_animation"
-length = 1.5
-loop_mode = 2
-
 [sub_resource type="Animation" id="Animation_owlgg"]
 resource_name = "new_animation_2"
 length = 2.5
@@ -3516,7 +3511,6 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_086ay"]
 _data = {
 &"RESET": SubResource("Animation_rycfk"),
-&"new_animation": SubResource("Animation_fe8l3"),
 &"new_animation_2": SubResource("Animation_owlgg")
 }
 
@@ -3737,8 +3731,8 @@ libraries = {
 autoplay = "new_animation"
 
 [node name="AnimatableBody2D6" type="AnimatableBody2D" parent="."]
-position = Vector2(1315, 380)
-rotation = 6.4577184
+position = Vector2(1279.9727, 380)
+rotation = 5.9090853
 
 [node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D6"]
 texture = ExtResource("9_6d17n")

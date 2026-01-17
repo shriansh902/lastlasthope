@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cu00d62dbk71u"]
+[gd_scene load_steps=23 format=3 uid="uid://cu00d62dbk71u"]
 
 [ext_resource type="Script" uid="uid://2ms87imdc0e5" path="res://scenes/butt.gd" id="1_e7xw0"]
 [ext_resource type="Texture2D" uid="uid://c3qa0rmybe4oy" path="res://assets/sprites/button assets/4.png" id="2_qvurv"]
@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://dcn10w44wm3l6" path="res://assets/sprites/audio/ytmp3free.cc_lavender-town-cover-keyboard-in-bio-youtubemp3free.org.mp3" id="7_6l42y"]
 [ext_resource type="Script" uid="uid://ct1pjvkimj3ch" path="res://scenes/check_button.gd" id="8_17gsh"]
 [ext_resource type="Texture2D" uid="uid://ck66rh266lyo0" path="res://assets/sprites/button assets/1.png" id="9_pgf1k"]
+[ext_resource type="VideoStream" uid="uid://bo0k3cycon1ns" path="res://shriansh/volker.ogv" id="10_3matr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6l42y"]
 texture = ExtResource("2_un3lu")
@@ -57,6 +58,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_17gsh"]
 resource_name = "in"
+length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -64,7 +66,7 @@ tracks/0/path = NodePath(".:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.75, 1),
+"times": PackedFloat32Array(0, 0.46666667, 0.8666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
@@ -270,13 +272,27 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_pgf1k")
 
 [node name="back" type="Button" parent="credits"]
 layout_mode = 0
-offset_left = 256.0
-offset_top = 154.0
-offset_right = 607.0
-offset_bottom = 369.0
+offset_left = 392.0
+offset_top = 368.0
+offset_right = 476.0
+offset_bottom = 416.0
 theme_override_colors/font_color = Color(0.87058824, 0.6509804, 0.32156864, 1)
-theme_override_font_sizes/font_size = 151
+theme_override_font_sizes/font_size = 29
 text = "back"
+
+[node name="Label" type="Label" parent="credits"]
+layout_mode = 0
+offset_left = 228.0
+offset_top = 99.0
+offset_right = 710.0
+offset_bottom = 414.0
+theme_override_font_sizes/font_size = 30
+text = "Made By Team VolkerChaos
+ 1. Atharv tak
+ 2. Shriansh shegokar
+ 3. Nirbhay Mori
+ 4. Bharat Chodhari
+ 5. Hrishik"
 
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false
@@ -297,6 +313,17 @@ stream = ExtResource("7_6l42y")
 autoplay = true
 bus = &"music_bus"
 parameters/looping = true
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_left = -63.0
+offset_top = 15.0
+offset_right = 1217.0
+offset_bottom = 735.0
+stream = ExtResource("10_3matr")
+speed_scale = 2.01
+autoplay = true
+buffering_msec = 10
 
 [connection signal="pressed" from="Panel/exit" to="." method="_on_exit_pressed"]
 [connection signal="value_changed" from="Panel/music" to="Panel/music" method="_on_value_changed"]

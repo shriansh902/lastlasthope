@@ -1,5 +1,6 @@
 extends HSlider
-@export var audio_bus_name: String
+
+@export var audio_bus_name : String
 var Audio_bus_ID
 
 func _ready() -> void:

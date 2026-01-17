@@ -8,6 +8,7 @@ var is_rebinding = false
 var current_action = ""
 var current_button = null
 func _ready():
+	
 	$AnimationPlayer.play("RESET")
 	$Control.visible =  false
 	$Sprite2D.visible = false
@@ -78,15 +79,20 @@ func _on_armour_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		sword.button_pressed = true
 		GameEvents.level_updated.emit(3) 
-		# Level 3: Armor
+		$AudioStreamPlayer2D.play()
 	else:
 		GameEvents.level_updated.emit(2) # Fall back to Level 2: Sword
-
+		$AudioStreamPlayer2D2.play()
 func _on_sword_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		GameEvents.level_updated.emit(2) # Level 2: Sword
+		$AudioStreamPlayer2D.play()
 	else:
 		armour.button_pressed = false
-		
 		GameEvents.level_updated.emit(1)
-		 # Level 1: Nothing
+		$AudioStreamPlayer2D2.play()
+
+
+
+func _on_save_pressed() -> void:
+	GameEvents.SaveTheGame.emit()

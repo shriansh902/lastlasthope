@@ -10,7 +10,7 @@
 position = Vector2(0, -80)
 
 [node name="buttons" parent="." instance=ExtResource("1_7a4el")]
-z_index = 7
+z_index = 147
 
 [node name="bg" parent="." instance=ExtResource("2_kwhh3")]
 z_index = 1

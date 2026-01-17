@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+var save_path = "user//variable.save"
 @onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
 @onready var coyote: Timer = %coyote
 @onready var cooldown_glide: Timer = %cooldownGlide
@@ -27,7 +27,7 @@ const COMBO_WINDOW_MAX: float = 1.0
 var block_cooldown_timer: float = 0.0
 const BLOCK_COOLDOWN_MAX: float = 2.0
 var is_invincible: bool = false
-enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing, HURT, DEATH, ATTACK_COMBO, ATTACK_UP, ATTACK_DOWN, BLOCK, STINGER}
+enum STATE {FALL, WALL_CLIMB, WALK, GLIDE , WALL_JUMP, JUMP, DOUBLE_JUMP, SIT, ROLL, ATTACK1, ATTACK2, INVISIBLE, InvisToNormal, Healing, HURT, DEATH, ATTACK_COMBO, ATTACK_UP, ATTACK_DOWN, STINGER}
 var ActiveState = STATE.FALL
 var can_double_jump = true
 var can_heal = true
@@ -40,7 +40,7 @@ var attack_data = {
 	"AttackMain": [3, 4],   # Example: The swing lasts 3 frames
 }
 var LvNo = 2
-
+var lvl = 1000
 
 var fff = false
 
@@ -54,14 +54,12 @@ const LEDGE_JUMP_VELOCITY := -500.0
 
 var UnlockDoubleJump = true
 var UnlockGlide = false
-
 var UnlockInvisibility = true
 var UnlockPulseHorizontal = false
 var UnlockPulseCircular = false
 var UnlockHealing = false
 var UnlockElementInfusion = false
-var UnlockClone = false
-var UnlockStunSlow = false
+
 var current_attack_damage: int = 10
 var hit_enemies: Array = []
 func _ready() -> void:
@@ -79,18 +77,24 @@ func _ready() -> void:
 		animated_sprite_2d.frame_changed.connect(_on_frame_changed)
 	
 	GameEvents.change_character_sprite.connect(on_sprite_changed)
-
+	GameEvents.CharLevel.connect(current_level)
+	GameEvents.SaveTheGame.connect(SaveIt)
 func on_sprite_changed(l):
 	LvNo = l
 
 func _on_level_signal_received(new_lv: int):
 	LvNo = new_lv
 	
+func current_level(lv):
+	lvl = lv
+
+func SaveIt():
+	save()
 func _physics_process(delta: float) -> void:
 	current_process(delta) 
 	if Input.is_action_just_pressed("elements"):
 		LvNo+= 1
-	$Label.text = "State: %s" % [STATE.keys()[ActiveState]]
+	$Label.text = "State: %s and %d" % [STATE.keys()[ActiveState], lvl]
 	if Input.is_action_just_pressed("Heal") and can_heal == true:
 		if current_health < max_health:
 			heal_player(30)
@@ -111,9 +115,7 @@ func heal_player(amount: int):
 func take_damage(amount: int, knockback_source_pos: Vector2 = Vector2.ZERO, custom_velocity: Vector2 = Vector2.ZERO) -> void:
 	if ActiveState == STATE.DEATH or ActiveState == STATE.INVISIBLE:
 		return 
-	if ActiveState == STATE.BLOCK and is_invincible:
-		return
-		
+
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
 	health_changed.emit(current_health, max_health)
@@ -153,6 +155,7 @@ func start_step_process(ToState : STATE):
 		STATE.FALL:
 			#if previous != STATE.DOUBLE_JUMP:
 			animated_sprite_2d.play("%d_Fall" % LvNo)
+			$AudioPlayer/AudioStreamPlayer2D.play()
 			if previous == STATE.WALK:
 				coyote.start()
 
@@ -167,7 +170,6 @@ func start_step_process(ToState : STATE):
 
 		STATE.JUMP:
 			$CollisionShape2D/collisionchanger.play("RESET")
-			$Node2D/Jump.play()
 			animated_sprite_2d.play("%d_Jump" % LvNo)
 			velocity.y = JumpVelocity
 			coyote.stop()
@@ -176,7 +178,7 @@ func start_step_process(ToState : STATE):
 			animated_sprite_2d.play("%d_Roll" % LvNo)
 			velocity.y = DoubleJumpVelocity
 			can_double_jump = false
-			$Node2D/Doublejump.play()
+			
 			
 		STATE.GLIDE:
 			if cooldown_glide.time_left > 0:
@@ -220,10 +222,13 @@ func start_step_process(ToState : STATE):
 			match combo_count:
 				1:
 					animated_sprite_2d.play("%d_AttackStab" % LvNo)
+					$AudioPlayer/swords/attack1.play()
 				2:
 					animated_sprite_2d.play("%d_AttackOver" % LvNo)
+					$AudioPlayer/swords/attack2.play()
 				3:
 					animated_sprite_2d.play("%d_AttackMain" % LvNo)
+					$AudioPlayer/swords/attack3.play()
 			
 				
 		STATE.ATTACK_UP:
@@ -238,17 +243,10 @@ func start_step_process(ToState : STATE):
 				velocity.y = 800
 			else:
 				velocity.x = 0
-				
-		STATE.BLOCK:
-			velocity.x = 0
-			is_invincible = true
-			animated_sprite_2d.play("%d_Block" % LvNo)
-		
+
 		STATE.STINGER:
 			setup_attack(5)
 			animated_sprite_2d.play("%d_AttackStab" % LvNo)
-			
-			
 func current_process(delta: float):
 	if combo_window_timer > 0:
 		combo_window_timer -= delta
@@ -256,12 +254,18 @@ func current_process(delta: float):
 		block_cooldown_timer -= delta
 	match ActiveState:
 		STATE.HURT:
+			var random = randi_range(2,5)
+			var node_name = "hurt%d" % random
+			var sound_node = get_node(node_name)
+			if sound_node:
+				sound_node.play()
 			velocity.x = knockback_vector.x
 			velocity.y += Gravity * delta
 			knockback_vector.x = move_toward(knockback_vector.x, 0, KNOCKBACK_FRICTION)
 			if abs(knockback_vector.x) < 10 and is_on_floor():
 				start_step_process(STATE.WALK)
 		STATE.DEATH:
+			$AudioPlayer/Death.play()
 			velocity.x = 0
 			velocity.y += Gravity * delta
 		STATE.FALL:
@@ -269,6 +273,7 @@ func current_process(delta: float):
 			check_attack_inputs()
 			Movement()
 			if is_on_floor():
+				
 				start_step_process(STATE.WALK)
 			elif Input.is_action_just_pressed("Jump"):
 				if coyote.time_left > 0:
@@ -286,6 +291,7 @@ func current_process(delta: float):
 			
 			if Input.get_axis("Left","Right"):
 				animated_sprite_2d.play("%d_Run" % LvNo)
+				$AudioPlayer/run.play()
 			else:
 				animated_sprite_2d.play("%d_Idle" % LvNo)
 			if not is_on_floor():
@@ -314,6 +320,7 @@ func current_process(delta: float):
 			
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y,0 ,Gravity*delta)
+			$AudioPlayer/jump.play()
 			if Input.is_action_just_released("Up") or velocity.y >= 0:
 				velocity.y = 0
 				start_step_process(STATE.FALL)
@@ -361,6 +368,7 @@ func current_process(delta: float):
 				
 		STATE.ATTACK1:
 			animated_sprite_2d.play("%d_AttackMain" % LvNo)
+			
 			$Timer.start()
 			Movement()
 			if fff == true:
@@ -397,21 +405,14 @@ func current_process(delta: float):
 				velocity.x = 0
 			if not animated_sprite_2d.is_playing():
 				end_attack_state(STATE.WALK)
-		
-		STATE.BLOCK:
-			velocity.x = 0
-			velocity.y += Gravity * delta
-			if not animated_sprite_2d.is_playing():
-				is_invincible = false
-				end_attack_state(STATE.WALK)
+
 		
 		STATE.STINGER:
-			velocity.x = facingDir * 600
+			velocity.x = facingDir * 300
 			velocity.y = 0
 			if not animated_sprite_2d.is_playing():
 				velocity.x = 0
 				end_attack_state(STATE.WALK)
-			
 func Movement() -> void:
 	var input = signf(Input.get_axis("Left","Right"))
 	if input:
@@ -442,8 +443,6 @@ func ledge_climbing_offset() -> Vector2:
 
 func _on_invisibility_timer_timeout() -> void:
 	start_step_process(STATE.InvisToNormal)
-
-
 func _on_healing_timer_timeout() -> void:
 	can_heal = true
 
@@ -452,15 +451,7 @@ func check_attack_inputs() -> void:
 	if Input.is_action_just_pressed("Attack"):
 		var input_x = signf(Input.get_axis("Left", "Right"))
 		
-		# 1. BLOCKING (Holding "Back" + Attack)
-		# If input is opposite to facing direction (e.g. Facing Right(1), Pressing Left(-1))
-		if input_x != 0 and input_x != facingDir:
-			if block_cooldown_timer <= 0:
-				start_step_process(STATE.BLOCK)
-			else:
-				# Optional: Play a "failed block" sound or feedback here
-				print("Block on cooldown!")
-			return
+
 		if input_x == facingDir and input_x != 0:
 			start_step_process(STATE.STINGER)
 			return
@@ -476,10 +467,6 @@ func check_attack_inputs() -> void:
 
 		# 4. BASIC COMBO (Neutral Attack)
 		start_step_process(STATE.ATTACK_COMBO)
-
-
-# Inside character_body_2d.gd
-
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if not is_hitbox_active: return
 	if body == self: return
@@ -487,6 +474,7 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	
 	if body.has_method("take_damage"):
 		var special_impulse = Vector2.ZERO
+		
 		
 		# DEBUG: Print the current state to the console
 		print("HIT REGISTERED! Current State ID: ", ActiveState)
@@ -498,10 +486,6 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 			print(">>> Normal Hit (Not Uppercut)")
 		body.take_damage(current_attack_damage, global_position, special_impulse)
 		hit_enemies.append(body)
-# ==============================================================================
-# HELPER FUNCTIONS (Add these to the bottom of your script)
-# ==============================================================================
-
 func setup_attack(damage: int):
 	# 1. Stop movement (unless Stinger overrides it later)
 	velocity.x = 0 
@@ -511,8 +495,6 @@ func setup_attack(damage: int):
 	
 	# 3. Clear the list so we can hit fresh targets
 	hit_enemies.clear() 
-	
-
 func end_attack_state(next_state = STATE.WALK):
 	# 1. Turn OFF the hitbox immediately
 	print("Hitbox DISABLED. Attack ended.")
@@ -523,8 +505,9 @@ func end_attack_state(next_state = STATE.WALK):
 	
 	# 3. Return to normal movement
 	start_step_process(next_state)
-
 func _on_frame_changed():
+	
+	
 	var anim_name = animated_sprite_2d.animation
 	var current_frame = animated_sprite_2d.frame
 	var active_hit_frames = []
@@ -546,3 +529,42 @@ func _on_frame_changed():
 	else:
 		# LOGIC GATE: CLOSED
 		is_hitbox_active = false
+
+func save():
+	
+	var file = FileAccess.open(save_path, FileAccess.WRITE)
+	file.store_var(current_health)
+	###
+	file.store_var(UnlockDoubleJump)
+	file.store_var(UnlockElementInfusion)
+	file.store_var(UnlockGlide)
+	file.store_var(UnlockInvisibility)
+	file.store_var(UnlockPulseHorizontal)
+	file.store_var(UnlockPulseCircular)
+	file.store_var(UnlockHealing)
+	###
+	file.store_var(global_position)
+	###
+	file.store_var(lvl)
+	###
+	#bosses_defeated
+	###
+func load():
+	if FileAccess.file_exists(save_path):
+		var file = FileAccess.open(save_path, FileAccess.READ)
+		current_health = file.get_var(current_health)
+		###
+		UnlockDoubleJump = file.get_var(UnlockDoubleJump)
+		UnlockElementInfusion = file.get_var(UnlockElementInfusion)
+		UnlockGlide = file.get_var(UnlockGlide)
+		UnlockInvisibility =  file.get_var(UnlockInvisibility)
+		UnlockPulseHorizontal =  file.get_var(UnlockPulseHorizontal)
+		UnlockPulseCircular = file.get_var(UnlockPulseCircular)
+		UnlockHealing = file.get_var(UnlockHealing)
+		###
+		global_position = file.get_var()
+	###
+		lvl = file.get_var(lvl)
+	###
+	#bosses_defeated
+	###

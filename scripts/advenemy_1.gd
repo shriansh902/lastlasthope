@@ -11,7 +11,7 @@ const KNOCKBACK_FORCE = 250.0
 const KNOCKBACK_FRICTION = 800.0
 
 # Intelligence ranges
-const SIGHT_RANGE = 640.0   
+const SIGHT_RANGE = 200  
 const ATTACK_RANGE = 40.0   
 const RETREAT_RANGE = 30.0  
 

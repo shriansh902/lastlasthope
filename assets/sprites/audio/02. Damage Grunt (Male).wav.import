@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dour71or6e342"
+path="res://.godot/imported/02. Damage Grunt (Male).wav-90907cda0410d190b7ba826ff684fbc4.sample"
+
+[deps]
+
+source_file="res://assets/sprites/audio/02. Damage Grunt (Male).wav"
+dest_files=["res://.godot/imported/02. Damage Grunt (Male).wav-90907cda0410d190b7ba826ff684fbc4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

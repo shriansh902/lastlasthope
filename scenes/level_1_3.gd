@@ -2,6 +2,9 @@ extends Node2D
 
 @onready var splash_particles = $SplashParticles
 
+func _ready() -> void:
+	GameEvents.CharLevel.emit(1003)
+	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	# Check if the object entering is the player (adjust name as needed)
 	if body.name == "Player" or body is CharacterBody2D:

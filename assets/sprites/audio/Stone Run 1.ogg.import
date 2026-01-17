@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cfktkst4js7qt"
+path="res://.godot/imported/Stone Run 1.ogg-5a261b5ae1ece2fe06ef6da0266d22da.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sprites/audio/Stone Run 1.ogg"
+dest_files=["res://.godot/imported/Stone Run 1.ogg-5a261b5ae1ece2fe06ef6da0266d22da.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

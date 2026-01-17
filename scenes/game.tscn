@@ -1,4 +1,4 @@
-[gd_scene load_steps=387 format=4 uid="uid://dcd3a1kgpaodk"]
+[gd_scene load_steps=388 format=4 uid="uid://dcd3a1kgpaodk"]
 
 [ext_resource type="Texture2D" uid="uid://bi1b6qrhm5yxd" path="res://assets/sprites/scifi/32x32/scifi_boxes_1a1a.png" id="1_p4npv"]
 [ext_resource type="Texture2D" uid="uid://bg1e2h7yr8b43" path="res://assets/sprites/scifi/32x32/scifi_boxes_1b1a.png" id="2_xjcjm"]
@@ -108,6 +108,7 @@
 [ext_resource type="Texture2D" uid="uid://csqss0hxddphf" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/2.png" id="105_ghitk"]
 [ext_resource type="Script" uid="uid://ds0ds5faq566l" path="res://scripts/background_layer.gd" id="106_1va0p"]
 [ext_resource type="Texture2D" uid="uid://3mlbu5s7ml7u" path="res://assets/sprites/scifi/scifi_4b1a-1.png" id="107_rundi"]
+[ext_resource type="PackedScene" uid="uid://cg0n3x0wikm1i" path="res://scenes/boss0.tscn" id="111_2tvof"]
 [ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="112_fsry6"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="114_o3ulk"]
 
@@ -18980,16 +18981,13 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StaminaBar" type="ProgressBar" parent="HUD/Control"]
-layout_mode = 0
-offset_top = 28.0
-offset_right = 65.0
-offset_bottom = 55.0
-
 [node name="Player" parent="." instance=ExtResource("114_o3ulk")]
-position = Vector2(51, -23)
+position = Vector2(-1423.6648, -897.8789)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(160.59009, -45.160034)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("111_2tvof")]
+position = Vector2(-800, -968)

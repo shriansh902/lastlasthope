@@ -18985,7 +18985,7 @@ offset_bottom = 40.0
 position = Vector2(-1423.6648, -897.8789)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2(160.59009, -45.160034)
+position = Vector2(1.6647949, -0.12109375)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 

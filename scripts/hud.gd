@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 @onready var health_bar = $Control/HealthBar
-@onready var stamina_bar = $Control/StaminaBar
+
 
 func _ready():
 	health_bar.value = 100

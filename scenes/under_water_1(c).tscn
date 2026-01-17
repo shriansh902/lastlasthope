@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://dejtvkwqjv0pm"]
+[gd_scene load_steps=21 format=4 uid="uid://dejtvkwqjv0pm"]
 
 [ext_resource type="Texture2D" uid="uid://bfrusi1kn56bd" path="res://assets/sprites/1718.png" id="1_2aawl"]
 [ext_resource type="Script" uid="uid://bqgs1xqd6wer5" path="res://scripts/under_water_1(c).gd" id="1_2n2ca"]
@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://d0446liwjsxjr" path="res://assets/sprites/Assets/background.png" id="5_4lnxw"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="6_a0b6i"]
 [ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="7_f4chs"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="8_odamb"]
+[ext_resource type="Texture2D" uid="uid://bmenctc63frj4" path="res://assets/healthbar_under.png" id="9_21xti"]
+[ext_resource type="Texture2D" uid="uid://b8xbj4r5a6v6o" path="res://assets/healthbar_over.png" id="10_75kew"]
+[ext_resource type="Texture2D" uid="uid://bbqt8gjc0thjp" path="res://assets/healthbar_progress.png" id="11_cyfob"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tj7qd"]
 texture = ExtResource("1_2aawl")
@@ -4841,10 +4845,10 @@ position = Vector2(-43, 276)
 position = Vector2(20, -4)
 shape = SubResource("CapsuleShape2D_2gvuf")
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("6_a0b6i")]
+[node name="Player" parent="." instance=ExtResource("6_a0b6i")]
 position = Vector2(15, 272)
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-1, 0)
 zoom = Vector2(3, 3)
 limit_left = -45
@@ -4853,6 +4857,30 @@ limit_right = 1581
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("7_f4chs")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_odamb")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 38.0
+offset_top = 27.0
+offset_right = 542.0
+offset_bottom = 230.84616
+scale = Vector2(0.5, 0.5)
+value = 1.0
+texture_under = ExtResource("9_21xti")
+texture_over = ExtResource("10_75kew")
+texture_progress = ExtResource("11_cyfob")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

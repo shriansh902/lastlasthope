@@ -2135,11 +2135,11 @@ max_health = 154
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_1xohd")
-animation = &"Form4_Walk"
+animation = &"Form1_Idle"
 autoplay = "Form1_Idle"
 
 [node name="BodyColl_Form1" type="CollisionShape2D" parent="."]
-position = Vector2(-19.80687, 32.05152)
+position = Vector2(-22, 30)
 shape = SubResource("CapsuleShape2D_k7ybf")
 
 [node name="BodyColl_Form2" type="CollisionShape2D" parent="."]

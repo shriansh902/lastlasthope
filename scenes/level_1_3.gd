@@ -18,3 +18,11 @@ func trigger_splash(x_pos: float) -> void:
 	# 2. Start the animation
 	$Splashing/SplashParticles.restart() 
 	$Splashing/SplashParticles.emitting = true
+
+
+func _on_metal_body_entered(body: Node2D) -> void:
+	$AudioStreamPlayer2D.play()
+
+
+func _on_dh_body_entered(body: CharacterBody2D) -> void:
+	GameEvents.load_scene_with_position("res://Scenes/level_1_2.tscn", Vector2(5204, 132))

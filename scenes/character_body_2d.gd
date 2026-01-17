@@ -79,6 +79,9 @@ func _ready() -> void:
 	GameEvents.change_character_sprite.connect(on_sprite_changed)
 	GameEvents.CharLevel.connect(current_level)
 	GameEvents.SaveTheGame.connect(SaveIt)
+	if GameEvents.should_reposition:
+		global_position = GameEvents.target_player_location
+		GameEvents.should_reposition = false
 func on_sprite_changed(l):
 	LvNo = l
 
@@ -92,6 +95,7 @@ func SaveIt():
 	save()
 func _physics_process(delta: float) -> void:
 	current_process(delta) 
+
 	if Input.is_action_just_pressed("elements"):
 		LvNo+= 1
 	$Label.text = "State: %s and %d" % [STATE.keys()[ActiveState], lvl]
@@ -147,15 +151,28 @@ func start_step_process(ToState : STATE):
 	match ActiveState:
 		STATE.HURT:
 			animated_sprite_2d.play("%d_Damaged" % LvNo)
+			var random = randi_range(2,5)
+			match random:
+				1:
+					$AudioPlayer/Hurt/hurt1.play()
+				2:
+					$AudioPlayer/Hurt/hurt2.play()
+				3:
+					$AudioPlayer/Hurt/hurt3.play()
+				4:
+					$AudioPlayer/Hurt/hurt4.play()
+				5:
+					$AudioPlayer/Hurt/hurt5.play()
 		STATE.DEATH:
 			animated_sprite_2d.play("%d_Death" % LvNo)
+			await animated_sprite_2d.animation_finished
+			get_tree().reload_current_scene()
 			velocity = Vector2.ZERO
 			player_died.emit()
-			collision_shape_2d.set_deferred("disabled",true)
+			$AudioPlayer/Death.play()
 		STATE.FALL:
 			#if previous != STATE.DOUBLE_JUMP:
 			animated_sprite_2d.play("%d_Fall" % LvNo)
-			$AudioPlayer/AudioStreamPlayer2D.play()
 			if previous == STATE.WALK:
 				coyote.start()
 
@@ -169,6 +186,7 @@ func start_step_process(ToState : STATE):
 			velocity.y = 0
 
 		STATE.JUMP:
+			$AudioPlayer/jump.play()
 			$CollisionShape2D/collisionchanger.play("RESET")
 			animated_sprite_2d.play("%d_Jump" % LvNo)
 			velocity.y = JumpVelocity
@@ -178,7 +196,7 @@ func start_step_process(ToState : STATE):
 			animated_sprite_2d.play("%d_Roll" % LvNo)
 			velocity.y = DoubleJumpVelocity
 			can_double_jump = false
-			
+			$AudioPlayer/jump.play()
 			
 		STATE.GLIDE:
 			if cooldown_glide.time_left > 0:
@@ -234,10 +252,11 @@ func start_step_process(ToState : STATE):
 		STATE.ATTACK_UP:
 			setup_attack(15)
 			animated_sprite_2d.play("%d_AttackMain" % LvNo)
-			velocity.y = JumpVelocity * 1.5
-			
+			velocity.y = JumpVelocity * 0.6
+			$AudioPlayer/swords/attack3.play()
 		STATE.ATTACK_DOWN:
 			setup_attack(15)
+			$AudioPlayer/swords/attack1.play()
 			animated_sprite_2d.play("%d_AttackOver" % LvNo)
 			if not is_on_floor():
 				velocity.y = 800
@@ -247,6 +266,7 @@ func start_step_process(ToState : STATE):
 		STATE.STINGER:
 			setup_attack(5)
 			animated_sprite_2d.play("%d_AttackStab" % LvNo)
+			$AudioPlayer/swords/attack2.play()
 func current_process(delta: float):
 	if combo_window_timer > 0:
 		combo_window_timer -= delta
@@ -254,18 +274,12 @@ func current_process(delta: float):
 		block_cooldown_timer -= delta
 	match ActiveState:
 		STATE.HURT:
-			var random = randi_range(2,5)
-			var node_name = "hurt%d" % random
-			var sound_node = get_node(node_name)
-			if sound_node:
-				sound_node.play()
 			velocity.x = knockback_vector.x
 			velocity.y += Gravity * delta
 			knockback_vector.x = move_toward(knockback_vector.x, 0, KNOCKBACK_FRICTION)
 			if abs(knockback_vector.x) < 10 and is_on_floor():
 				start_step_process(STATE.WALK)
 		STATE.DEATH:
-			$AudioPlayer/Death.play()
 			velocity.x = 0
 			velocity.y += Gravity * delta
 		STATE.FALL:
@@ -273,7 +287,7 @@ func current_process(delta: float):
 			check_attack_inputs()
 			Movement()
 			if is_on_floor():
-				
+				$AudioPlayer/AudioStreamPlayer2D.play()
 				start_step_process(STATE.WALK)
 			elif Input.is_action_just_pressed("Jump"):
 				if coyote.time_left > 0:
@@ -288,10 +302,8 @@ func current_process(delta: float):
 			
 		
 		STATE.WALK:
-			
 			if Input.get_axis("Left","Right"):
 				animated_sprite_2d.play("%d_Run" % LvNo)
-				$AudioPlayer/run.play()
 			else:
 				animated_sprite_2d.play("%d_Idle" % LvNo)
 			if not is_on_floor():
@@ -320,7 +332,6 @@ func current_process(delta: float):
 			
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y,0 ,Gravity*delta)
-			$AudioPlayer/jump.play()
 			if Input.is_action_just_released("Up") or velocity.y >= 0:
 				velocity.y = 0
 				start_step_process(STATE.FALL)

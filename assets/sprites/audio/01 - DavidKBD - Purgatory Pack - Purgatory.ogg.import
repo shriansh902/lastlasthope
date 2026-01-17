@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bu52rapkfhjc6"
+path="res://.godot/imported/01 - DavidKBD - Purgatory Pack - Purgatory.ogg-1e956102de78b14886515e1276202b08.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sprites/audio/01 - DavidKBD - Purgatory Pack - Purgatory.ogg"
+dest_files=["res://.godot/imported/01 - DavidKBD - Purgatory Pack - Purgatory.ogg-1e956102de78b14886515e1276202b08.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

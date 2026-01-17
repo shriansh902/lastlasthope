@@ -3339,10 +3339,10 @@ sources/1 = SubResource("TileSetAtlasSource_1o4ss")
 sources/2 = SubResource("TileSetAtlasSource_wxdc7")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahk6k"]
-size = Vector2(52, 67)
+size = Vector2(18, 55.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wg750"]
-size = Vector2(47, 70)
+size = Vector2(15.5, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pc8hl"]
 size = Vector2(20, 33)
@@ -3351,6 +3351,8 @@ size = Vector2(20, 33)
 
 [node name="level1-1" type="Node2D"]
 script = ExtResource("1_u1bgf")
+metadata/_edit_vertical_guides_ = [3337.0, 3360.0]
+metadata/_edit_horizontal_guides_ = [-175.0, -18.0]
 
 [node name="deathzone" parent="." instance=ExtResource("6_7a3fn")]
 position = Vector2(1501, 409)
@@ -3407,21 +3409,21 @@ tile_set = SubResource("TileSet_pi2xh")
 position = Vector2(3312, -206)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(48, 28)
+position = Vector2(65, 33.75)
 shape = SubResource("RectangleShape2D_ahk6k")
 
 [node name="Area2D2" type="Area2D" parent="."]
 position = Vector2(3438, -25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
-position = Vector2(-60, 4)
+position = Vector2(-44.25, 4)
 shape = SubResource("RectangleShape2D_wg750")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("11_ahk6k")]
 position = Vector2(1481, 25)
 
 [node name="Player" parent="." instance=ExtResource("12_wg750")]
-position = Vector2(1372, -127)
+position = Vector2(2947, -138)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(19, 5)
@@ -3611,6 +3613,7 @@ offset_bottom = 45.0
 text = ">"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
 [connection signal="body_entered" from="Area2D3" to="." method="_on_area_2d_3_body_entered"]
 [connection signal="pressed" from="Control/4" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="l" to="." method="_on_l_pressed"]

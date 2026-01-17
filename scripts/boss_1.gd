@@ -1,5 +1,4 @@
 extends CharacterBody2D
-
 # --- CONFIGURATION ---
 @export var projectile_scene: PackedScene
 @export var max_health: int = 200

@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=4 uid="uid://cyj8syl08qhxj"]
+[gd_scene load_steps=48 format=4 uid="uid://cyj8syl08qhxj"]
 
 [ext_resource type="PackedScene" uid="uid://v05o5qv0rfbn" path="res://scenes/deathzone.tscn" id="1_lppi5"]
 [ext_resource type="Script" uid="uid://fsa432oy7i7q" path="res://scripts/level_1_2.gd" id="1_mc5ma"]
@@ -1301,8 +1301,19 @@ fill = 1
 fill_from = Vector2(0.5186916, 0.52803737)
 fill_to = Vector2(0.87383175, 0.17289719)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crngq"]
+size = Vector2(24, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lneei"]
+size = Vector2(15, 49)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g34wm"]
+size = Vector2(21, 66)
+
 [node name="level1-1" type="Node2D"]
 script = ExtResource("1_mc5ma")
+metadata/_edit_vertical_guides_ = [-606.0, 5204.0]
+metadata/_edit_horizontal_guides_ = [443.0, 132.0]
 
 [node name="Node2D" type="Node2D" parent="."]
 position = Vector2(2207, -29)
@@ -1360,7 +1371,7 @@ tile_set = SubResource("TileSet_pi2xh")
 position = Vector2(1398, 693)
 
 [node name="Player" parent="." instance=ExtResource("12_w5g5n")]
-position = Vector2(-610, 150)
+position = Vector2(5046, -19)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-24, 0)
@@ -1572,3 +1583,27 @@ position = Vector2(793, 12)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("16_crngq")]
+
+[node name="bb" type="Area2D" parent="."]
+position = Vector2(-609, 439)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bb"]
+position = Vector2(-29, 11.5)
+shape = SubResource("RectangleShape2D_crngq")
+
+[node name="df" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="df"]
+position = Vector2(-731, 199)
+shape = SubResource("RectangleShape2D_lneei")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(5219, 131)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(20, 9)
+shape = SubResource("RectangleShape2D_g34wm")
+
+[connection signal="body_entered" from="bb" to="." method="_on_bb_body_entered"]
+[connection signal="body_entered" from="df" to="." method="_on_df_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

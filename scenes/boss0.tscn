@@ -1254,7 +1254,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Form1_Atk1",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1292,7 +1292,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Form1_Atk2",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1394,7 +1394,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"Form1_Walk",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1819,7 +1819,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"Form4_Atk1",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1860,7 +1860,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"Form4_Atk2",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1907,9 +1907,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wfcih")
 }],
-"loop": true,
+"loop": false,
 "name": &"Form4_Idle",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1936,9 +1936,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_buuql")
 }],
-"loop": true,
+"loop": false,
 "name": &"Form4_Walk",
-"speed": 24.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2130,11 +2130,12 @@ size = Vector2(91, 182)
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
 script = ExtResource("1_r46lw")
+max_health = 154
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_1xohd")
-animation = &"Form4_Atk2"
+animation = &"Form4_Walk"
 autoplay = "Form1_Idle"
 
 [node name="BodyColl_Form1" type="CollisionShape2D" parent="."]
@@ -2157,15 +2158,13 @@ shape = SubResource("CapsuleShape2D_64jc0")
 disabled = true
 
 [node name="Hitbox_F1_A1" type="Area2D" parent="."]
-visible = false
-position = Vector2(145.93542, 34.263153)
+position = Vector2(85.20416, 32.894547)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F1_A1"]
-position = Vector2(-31.935425, 1.7368469)
+position = Vector2(-0.04220581, 0.10545349)
 shape = SubResource("RectangleShape2D_c1xgg")
 
 [node name="Hitbox_F1_A2" type="Area2D" parent="."]
-visible = false
 position = Vector2(71.76082, 124.76556)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F1_A2"]
@@ -2173,7 +2172,6 @@ position = Vector2(0.23918152, -55.765556)
 shape = SubResource("RectangleShape2D_1h4v1")
 
 [node name="Hitbox_F2_A1" type="Area2D" parent="."]
-visible = false
 position = Vector2(114.213, 32.863617)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F2_A1"]
@@ -2181,7 +2179,6 @@ position = Vector2(-33.712997, -2.863617)
 shape = SubResource("RectangleShape2D_5pkag")
 
 [node name="Hitbox_F3_A1" type="Area2D" parent="."]
-visible = false
 position = Vector2(158.0646, 68.31817)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F3_A1"]
@@ -2189,7 +2186,6 @@ position = Vector2(-74.314606, -37.81817)
 shape = SubResource("RectangleShape2D_b6dmj")
 
 [node name="Hitbox_F3_A2" type="Area2D" parent="."]
-visible = false
 position = Vector2(3.6505737, -18.91861)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F3_A2"]
@@ -2197,7 +2193,6 @@ position = Vector2(-0.65057373, 26.91861)
 shape = SubResource("RectangleShape2D_cikod")
 
 [node name="Hitbox_F4_A1" type="Area2D" parent="."]
-visible = false
 position = Vector2(89.0217, 27.265564)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F4_A1"]
@@ -2205,7 +2200,6 @@ position = Vector2(-58.521698, -8.265564)
 shape = SubResource("RectangleShape2D_17byg")
 
 [node name="Hitbox_F4_A2" type="Area2D" parent="."]
-visible = false
 position = Vector2(34.90683, 0.6746521)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_F4_A2"]
@@ -2213,8 +2207,8 @@ position = Vector2(-3.4068298, 0.3253479)
 shape = SubResource("RectangleShape2D_gh1dv")
 
 [node name="WallChecker" type="RayCast2D" parent="."]
-position = Vector2(0, 35)
-target_position = Vector2(70, 0)
+position = Vector2(-0.058044434, 47.86181)
+target_position = Vector2(24.058044, 0.13819122)
 
 [node name="FloorChecker" type="RayCast2D" parent="."]
 target_position = Vector2(0, 103)
@@ -2222,11 +2216,3 @@ target_position = Vector2(0, 103)
 [node name="FormTimer" type="Timer" parent="."]
 
 [node name="AttackCooldown" type="Timer" parent="."]
-
-[connection signal="body_entered" from="Hitbox_F1_A1" to="." method="_on_attack_hit_player"]
-[connection signal="body_entered" from="Hitbox_F1_A2" to="." method="_on_attack_hit_player"]
-[connection signal="body_entered" from="Hitbox_F2_A1" to="." method="_on_attack_hit_player"]
-[connection signal="body_entered" from="Hitbox_F3_A1" to="." method="_on_attack_hit_player"]
-[connection signal="body_entered" from="Hitbox_F3_A2" to="." method="_on_attack_hit_player"]
-[connection signal="body_entered" from="Hitbox_F4_A1" to="." method="_on_attack_hit_player"]
-[connection signal="body_entered" from="Hitbox_F4_A2" to="." method="_on_attack_hit_player"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bvg7dl2dl4my5"]
+[gd_scene load_steps=20 format=3 uid="uid://bvg7dl2dl4my5"]
 
 [ext_resource type="Texture2D" uid="uid://baj3f7fluwt2y" path="res://assets/sprites/Assets/Platformer Asset All H.png" id="1_j1cn5"]
 [ext_resource type="Script" uid="uid://d2y3hiwls4ve0" path="res://scenes/underwater_2(a).gd" id="1_y5adl"]
@@ -8,6 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://c6ma4bflc831u" path="res://assets/sprites/Night/far-buildings.png" id="5_m4msn"]
 [ext_resource type="Texture2D" uid="uid://cqsfcccjyh7de" path="res://assets/sprites/Night/skill-foreground.png" id="6_26hpd"]
 [ext_resource type="Texture2D" uid="uid://c2oxt8b3qyhh2" path="res://assets/sprites/HUD/light_stream.jpg" id="7_y5adl"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="9_7k6wc"]
+[ext_resource type="Texture2D" uid="uid://bmenctc63frj4" path="res://assets/healthbar_under.png" id="10_xd6sm"]
+[ext_resource type="Texture2D" uid="uid://b8xbj4r5a6v6o" path="res://assets/healthbar_over.png" id="11_3s34e"]
+[ext_resource type="Texture2D" uid="uid://bbqt8gjc0thjp" path="res://assets/healthbar_progress.png" id="12_vq0kr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7grrs"]
 texture = ExtResource("1_j1cn5")
@@ -14237,5 +14241,29 @@ position = Vector2(4504, -589)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(40, 124)
 shape = SubResource("RectangleShape2D_ebbnf")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_7k6wc")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 38.0
+offset_top = 27.0
+offset_right = 542.0
+offset_bottom = 230.84616
+scale = Vector2(0.5, 0.5)
+value = 1.0
+texture_under = ExtResource("10_xd6sm")
+texture_over = ExtResource("11_3s34e")
+texture_progress = ExtResource("12_vq0kr")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

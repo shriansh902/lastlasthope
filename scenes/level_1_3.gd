@@ -1,10 +1,16 @@
 extends Node2D
 
 @onready var splash_particles = $SplashParticles
+@onready var hud_control = $HUD/Control
 
+# Path to the Player (DRAG AND DROP YOUR PLAYER NODE HERE TO BE SAFE)
+@onready var player = $Player 
 func _ready() -> void:
 	GameEvents.CharLevel.emit(1003)
+	player.health_changed.connect(hud_control.update_health_ui)
 	
+	# 2. Force the bar to be full at the start
+	hud_control.update_health_ui(player.current_health, player.max_health)
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	# Check if the object entering is the player (adjust name as needed)
 	if body.name == "Player" or body is CharacterBody2D:

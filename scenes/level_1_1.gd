@@ -1,14 +1,17 @@
 extends Node2D
-
+@onready var hud_control = $HUD/Control
 @onready var player = $Player
 @onready var hud = $HUD
 var num = 1
 
 func _ready():
 	GameEvents.CharLevel.emit(1001)
-	player.health_changed.connect(hud.update_health_ui)
+	
 	$Control.visible = false # Hide UI at start
-
+	player.health_changed.connect(hud_control.update_health_ui)
+	
+	# 2. Force the bar to be full at the start
+	hud_control.update_health_ui(player.current_health, player.max_health)
 # --- 1. THE REFRESH LOGIC ---
 func update_tablet_ui():
 	print("Updating UI to page: ", num) # Look at the Output console!

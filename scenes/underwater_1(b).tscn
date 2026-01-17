@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=3 uid="uid://dbooq5l7r3mx7"]
+[gd_scene load_steps=77 format=3 uid="uid://dbooq5l7r3mx7"]
 
 [ext_resource type="Script" uid="uid://cit8frhsrsscn" path="res://scenes/underwater_1(b).gd" id="1_avud3"]
 [ext_resource type="Texture2D" uid="uid://bpkx3ywe8b8gr" path="res://assets/sprites/Assets/Assets.png" id="1_bmwkc"]
@@ -25,6 +25,10 @@
 [ext_resource type="Texture2D" uid="uid://bfrusi1kn56bd" path="res://assets/sprites/1718.png" id="22_nii5a"]
 [ext_resource type="Texture2D" uid="uid://b8ouxsco7t7q6" path="res://assets/sprites/Night/near.png" id="24_1mpfn"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="24_avud3"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="26_74bd2"]
+[ext_resource type="Texture2D" uid="uid://bmenctc63frj4" path="res://assets/healthbar_under.png" id="27_u4phc"]
+[ext_resource type="Texture2D" uid="uid://b8xbj4r5a6v6o" path="res://assets/healthbar_over.png" id="28_2egg6"]
+[ext_resource type="Texture2D" uid="uid://bbqt8gjc0thjp" path="res://assets/healthbar_progress.png" id="29_o3o12"]
 
 [sub_resource type="Gradient" id="Gradient_hleam"]
 interpolation_mode = 2
@@ -17388,10 +17392,10 @@ libraries = {
 }
 autoplay = "new_animation"
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("24_avud3")]
+[node name="Player" parent="." instance=ExtResource("24_avud3")]
 position = Vector2(-20, -133)
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, 1)
 zoom = Vector2(3, 3)
 limit_left = -113
@@ -17399,13 +17403,13 @@ limit_top = -9999956
 limit_right = 9999897
 limit_bottom = 10000044
 
-[node name="Men" type="Sprite2D" parent="CharacterBody2D"]
+[node name="Men" type="Sprite2D" parent="Player"]
 visible = false
 position = Vector2(34.00003, -354)
 scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("10_ag7k8")
 
-[node name="Label" type="Label" parent="CharacterBody2D/Men"]
+[node name="Label" type="Label" parent="Player/Men"]
 anchors_preset = -1
 anchor_left = 0.901
 anchor_top = 0.39600003
@@ -17419,7 +17423,7 @@ text = "Do You Want To Enter The Basement?
 
 "
 
-[node name="PointLight2D10" type="PointLight2D" parent="CharacterBody2D"]
+[node name="PointLight2D10" type="PointLight2D" parent="Player"]
 position = Vector2(0.9999995, 1.9999995)
 scale = Vector2(4.217774, 2.0117185)
 color = Color(0.9795, 1, 0.59000003, 1)
@@ -17432,3 +17436,27 @@ texture = SubResource("GradientTexture2D_dstqd")
 modulate = Color(1, 0.24376184, 0.2011227, 1)
 position = Vector2(6469, 664)
 texture = ExtResource("24_1mpfn")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("26_74bd2")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 38.0
+offset_top = 27.0
+offset_right = 542.0
+offset_bottom = 230.84616
+scale = Vector2(0.5, 0.5)
+value = 1.0
+texture_under = ExtResource("27_u4phc")
+texture_over = ExtResource("28_2egg6")
+texture_progress = ExtResource("29_o3o12")

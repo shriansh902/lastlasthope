@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://cyj8syl08qhxj"]
+[gd_scene load_steps=52 format=4 uid="uid://cyj8syl08qhxj"]
 
 [ext_resource type="PackedScene" uid="uid://v05o5qv0rfbn" path="res://scenes/deathzone.tscn" id="1_lppi5"]
 [ext_resource type="Script" uid="uid://fsa432oy7i7q" path="res://scripts/level_1_2.gd" id="1_mc5ma"]
@@ -16,6 +16,10 @@
 [ext_resource type="PackedScene" uid="uid://dv8kv0nvgeg7d" path="res://scenes/advenemy1.tscn" id="14_mc5ma"]
 [ext_resource type="PackedScene" uid="uid://c1h7tt42naxpc" path="res://scenes/skeleton.tscn" id="15_cnkfb"]
 [ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="16_crngq"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="17_s1c0n"]
+[ext_resource type="Texture2D" uid="uid://bmenctc63frj4" path="res://assets/healthbar_under.png" id="18_5ni4k"]
+[ext_resource type="Texture2D" uid="uid://b8xbj4r5a6v6o" path="res://assets/healthbar_over.png" id="19_phyj1"]
+[ext_resource type="Texture2D" uid="uid://bbqt8gjc0thjp" path="res://assets/healthbar_progress.png" id="20_pt2bn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l7o8d"]
 texture = ExtResource("7_mc5ma")
@@ -1603,6 +1607,30 @@ position = Vector2(5219, 131)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
 position = Vector2(20, 9)
 shape = SubResource("RectangleShape2D_g34wm")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_s1c0n")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 38.0
+offset_top = 27.0
+offset_right = 542.0
+offset_bottom = 230.84616
+scale = Vector2(0.5, 0.5)
+value = 1.0
+texture_under = ExtResource("18_5ni4k")
+texture_over = ExtResource("19_phyj1")
+texture_progress = ExtResource("20_pt2bn")
 
 [connection signal="body_entered" from="bb" to="." method="_on_bb_body_entered"]
 [connection signal="body_entered" from="df" to="." method="_on_df_body_entered"]

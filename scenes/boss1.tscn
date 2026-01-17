@@ -1,6 +1,6 @@
-[gd_scene load_steps=192 format=3 uid="uid://cnkfc0e8vpver"]
+[gd_scene load_steps=192 format=3 uid="uid://b34deb4bsqo2w"]
 
-[ext_resource type="Script" uid="uid://bvc3w67pf7r2b" path="res://scripts/boss_1.gd" id="1_cea5k"]
+[ext_resource type="Script" path="res://scripts/boss_1.gd" id="1_cea5k"]
 [ext_resource type="Texture2D" uid="uid://d15512la8s6cd" path="res://assets/boss1/frame_26_delay-0.1s_no_bg.png" id="1_sfu1h"]
 [ext_resource type="Texture2D" uid="uid://ch7fmyl58uabk" path="res://assets/boss1/frame_27_delay-0.1s_no_bg.png" id="2_cea5k"]
 [ext_resource type="PackedScene" uid="uid://dwdrxd44whc8f" path="res://scenes/boss1_projectile.tscn" id="2_uddv0"]
@@ -788,7 +788,7 @@ size = Vector2(30, 32.909912)
 size = Vector2(43, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6yapf"]
-size = Vector2(103.5, 20)
+size = Vector2(114, 55)
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
 script = ExtResource("1_cea5k")
@@ -831,7 +831,7 @@ position = Vector2(2, -16)
 shape = SubResource("RectangleShape2D_uddv0")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="AttackHitbox2"]
-position = Vector2(48.75, 11)
+position = Vector2(54, -6.5)
 shape = SubResource("RectangleShape2D_6yapf")
 
 [node name="MouthPosition" type="Marker2D" parent="."]

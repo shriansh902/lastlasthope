@@ -57,3 +57,7 @@ func _on_button_pressed() -> void:
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	get_tree().change_scene_to_file("res://scenes/level_1_2.tscn")
+
+
+func _on_area_2d_2_body_entered(body: Node2D) -> void:
+	GameEvents.load_scene_with_position("res://Scenes/level_1_2.tscn", Vector2(-606, 443))

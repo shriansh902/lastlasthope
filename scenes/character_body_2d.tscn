@@ -2667,7 +2667,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3qcvu")
 }],
-"loop": false,
+"loop": true,
 "name": &"2_Roll",
 "speed": 20.0
 }, {
@@ -3384,6 +3384,7 @@ libraries = {
 }
 
 [node name="sp_animations" parent="." instance=ExtResource("16_inrnk")]
+visible = false
 position = Vector2(-2, -4)
 scale = Vector2(1.1965625, 1.1184375)
 
@@ -3392,6 +3393,8 @@ unique_name_in_owner = true
 position = Vector2(-2, -12)
 sprite_frames = SubResource("SpriteFrames_gh552")
 animation = &"2_Roll"
+frame = 3
+frame_progress = 0.1546717
 
 [node name="coyote" type="Timer" parent="."]
 unique_name_in_owner = true
@@ -3488,6 +3491,7 @@ bus = &"SFX_bus"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AudioPlayer"]
 stream = ExtResource("46_ipx4o")
+max_distance = 650.0
 bus = &"SFX_bus"
 
 [node name="jump" type="AudioStreamPlayer2D" parent="AudioPlayer"]

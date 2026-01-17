@@ -2894,7 +2894,7 @@ bus = &"music_bus"
 
 [node name="RocketremovebgPreview" type="Sprite2D" parent="."]
 modulate = Color(0.37868398, 0.5133051, 0.6107265, 1)
-position = Vector2(1539, 1352)
+position = Vector2(1529, 1362.9999)
 scale = Vector2(0.4670003, 0.48099998)
 texture = ExtResource("24_2ow6a")
 
@@ -2912,7 +2912,7 @@ texture = ExtResource("24_2ow6a")
 
 [node name="RocketremovebgPreview5" type="Sprite2D" parent="."]
 modulate = Color(0.19828573, 0.285395, 0.35302895, 1)
-position = Vector2(1795, 1370.0001)
+position = Vector2(1807, 1372)
 scale = Vector2(0.3007503, 0.37174976)
 texture = ExtResource("24_2ow6a")
 
@@ -2930,7 +2930,7 @@ texture = ExtResource("24_2ow6a")
 
 [node name="RocketremovebgPreview10" type="Sprite2D" parent="."]
 modulate = Color(0.29126346, 0.40444213, 0.49256122, 1)
-position = Vector2(1764, 1368)
+position = Vector2(1774, 1369.0001)
 scale = Vector2(0.37075034, 0.40975007)
 texture = ExtResource("24_2ow6a")
 
@@ -2966,7 +2966,7 @@ texture = ExtResource("24_2ow6a")
 
 [node name="RocketremovebgPreview3" type="Sprite2D" parent="."]
 modulate = Color(0.47845203, 0.50102174, 0.3696352, 1)
-position = Vector2(1581, 1343)
+position = Vector2(1572, 1347)
 scale = Vector2(0.5630003, 0.60499996)
 texture = ExtResource("24_2ow6a")
 

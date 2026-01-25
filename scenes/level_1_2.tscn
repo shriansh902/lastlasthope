@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://cyj8syl08qhxj"]
+[gd_scene load_steps=52 format=4 uid="uid://cyj8syl08qhxj"]
 
 [ext_resource type="PackedScene" uid="uid://v05o5qv0rfbn" path="res://scenes/deathzone.tscn" id="1_lppi5"]
 [ext_resource type="Script" uid="uid://fsa432oy7i7q" path="res://scripts/level_1_2.gd" id="1_mc5ma"]
@@ -16,6 +16,10 @@
 [ext_resource type="PackedScene" uid="uid://dv8kv0nvgeg7d" path="res://scenes/advenemy1.tscn" id="14_mc5ma"]
 [ext_resource type="PackedScene" uid="uid://c1h7tt42naxpc" path="res://scenes/skeleton.tscn" id="15_cnkfb"]
 [ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="16_crngq"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="17_s1c0n"]
+[ext_resource type="Texture2D" uid="uid://7hfe7ui2kywa" path="res://assets/healthbar_under.png" id="18_5ni4k"]
+[ext_resource type="Texture2D" uid="uid://bgf8gm671opcv" path="res://assets/healthbar_over.png" id="19_phyj1"]
+[ext_resource type="Texture2D" uid="uid://rud4vu1ltrty" path="res://assets/healthbar_progress.png" id="20_pt2bn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l7o8d"]
 texture = ExtResource("7_mc5ma")
@@ -1371,7 +1375,7 @@ tile_set = SubResource("TileSet_pi2xh")
 position = Vector2(1398, 693)
 
 [node name="Player" parent="." instance=ExtResource("12_w5g5n")]
-position = Vector2(5053, -19)
+position = Vector2(-337, 32)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-24, 0)
@@ -1607,6 +1611,43 @@ position = Vector2(5219, 131)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
 position = Vector2(20, 9)
 shape = SubResource("RectangleShape2D_g34wm")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_s1c0n")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 86.00001
+offset_top = 36.0
+offset_right = 590.0
+offset_bottom = 148.0
+scale = Vector2(0.65, 0.65)
+texture_under = ExtResource("18_5ni4k")
+texture_over = ExtResource("19_phyj1")
+texture_progress = ExtResource("20_pt2bn")
+
+[node name="Skeleton2" parent="." instance=ExtResource("15_cnkfb")]
+position = Vector2(725, -269)
+
+[node name="Skeleton3" parent="." instance=ExtResource("15_cnkfb")]
+position = Vector2(1844, 16)
+
+[node name="Skeleton4" parent="." instance=ExtResource("15_cnkfb")]
+position = Vector2(2777, -112)
+
+[node name="Skeleton5" parent="." instance=ExtResource("15_cnkfb")]
+position = Vector2(3323, 57)
+
+[node name="Skeleton6" parent="." instance=ExtResource("15_cnkfb")]
+position = Vector2(4279, 29)
 
 [connection signal="body_entered" from="bb" to="." method="_on_bb_body_entered"]
 [connection signal="body_entered" from="df" to="." method="_on_df_body_entered"]

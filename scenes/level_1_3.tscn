@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=4 uid="uid://dp8ijv5ayyg8i"]
+[gd_scene load_steps=58 format=4 uid="uid://dp8ijv5ayyg8i"]
 
 [ext_resource type="PackedScene" uid="uid://v05o5qv0rfbn" path="res://scenes/deathzone.tscn" id="1_eiwb3"]
 [ext_resource type="Script" uid="uid://cjsm8rpfhanou" path="res://scenes/level_1_3.gd" id="1_gt6sa"]
@@ -17,7 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://dg4jaj8yl5p1s" path="res://assets/pixil-frame-0 (1).png" id="16_gt6sa"]
 [ext_resource type="PackedScene" uid="uid://b34deb4bsqo2w" path="res://scenes/boss1.tscn" id="17_fe8l3"]
 [ext_resource type="AudioStream" uid="uid://bu52rapkfhjc6" path="res://assets/sprites/audio/01 - DavidKBD - Purgatory Pack - Purgatory.ogg" id="17_rycfk"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="18_gjhn7"]
 [ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="18_rycfk"]
+[ext_resource type="Texture2D" uid="uid://7hfe7ui2kywa" path="res://assets/healthbar_under.png" id="19_pow61"]
+[ext_resource type="Texture2D" uid="uid://bgf8gm671opcv" path="res://assets/healthbar_over.png" id="20_4b81t"]
+[ext_resource type="Texture2D" uid="uid://rud4vu1ltrty" path="res://assets/healthbar_progress.png" id="21_6q8qm"]
+[ext_resource type="PackedScene" uid="uid://dv8kv0nvgeg7d" path="res://scenes/advenemy1.tscn" id="23_6q8qm"]
+[ext_resource type="PackedScene" uid="uid://bklphi6i6b4df" path="res://scenes/basicenemy1.tscn" id="24_0mtcp"]
+[ext_resource type="PackedScene" uid="uid://b278bqi8mvtis" path="res://scenes/advenemy4.tscn" id="25_1ffwc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l7o8d"]
 texture = ExtResource("7_t2she")
@@ -3605,6 +3612,9 @@ size = Vector2(1074, 503.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rycfk"]
 size = Vector2(59.5, 68.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ic1h"]
+size = Vector2(22, 67.5)
+
 [node name="level1-1" type="Node2D"]
 script = ExtResource("1_gt6sa")
 metadata/_edit_vertical_guides_ = [-1736.0]
@@ -3775,7 +3785,7 @@ position = Vector2(-0.5, 1.5)
 shape = SubResource("RectangleShape2D_6fukg")
 
 [node name="Player" parent="." instance=ExtResource("14_t2she")]
-position = Vector2(731, 115)
+position = Vector2(-1336, 278)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-12, -8)
@@ -3887,12 +3897,78 @@ shape = SubResource("RectangleShape2D_fe8l3")
 position = Vector2(-1790, 299)
 shape = SubResource("RectangleShape2D_rycfk")
 
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("18_gjhn7")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 86.00001
+offset_top = 36.0
+offset_right = 590.0
+offset_bottom = 148.0
+scale = Vector2(0.65, 0.65)
+texture_under = ExtResource("19_pow61")
+texture_over = ExtResource("20_4b81t")
+texture_progress = ExtResource("21_6q8qm")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("18_rycfk")]
 
+[node name="hffff" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hffff"]
+position = Vector2(3012, 499.75)
+shape = SubResource("RectangleShape2D_5ic1h")
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("23_6q8qm")]
+position = Vector2(-44, 309)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("23_6q8qm")]
+position = Vector2(-828, 287)
+
+[node name="CharacterBody2D4" parent="." instance=ExtResource("24_0mtcp")]
+position = Vector2(484, 452)
+
+[node name="CharacterBody2D5" parent="." instance=ExtResource("24_0mtcp")]
+position = Vector2(420, 442)
+
+[node name="CharacterBody2D6" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(579, 425)
+
+[node name="CharacterBody2D7" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(162, 692)
+
+[node name="CharacterBody2D8" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(498, 693)
+
+[node name="CharacterBody2D9" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(802, 685)
+
+[node name="CharacterBody2D10" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(1550, 160)
+
+[node name="CharacterBody2D11" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(1848, 146)
+
+[node name="CharacterBody2D12" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(1695, 267)
+
+[node name="CharacterBody2D13" parent="." instance=ExtResource("25_1ffwc")]
+position = Vector2(1689, 667)
+
 [connection signal="body_entered" from="Splashing/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Splashing2/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Splashing3/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="dead" from="CharacterBody2D2" to="." method="_on_character_body_2d_2_dead"]
 [connection signal="body_entered" from="metal" to="." method="_on_metal_body_entered"]
 [connection signal="body_entered" from="dh" to="." method="_on_dh_body_entered"]
+[connection signal="body_entered" from="hffff" to="." method="_on_hffff_body_entered"]

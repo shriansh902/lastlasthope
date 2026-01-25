@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://bgl3ydrpnnloh"]
+
+[ext_resource type="Texture2D" uid="uid://pbl4m6k6ftgm" path="res://assets/PNG/environment/Obelisk.png" id="1_hmdus"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuldt"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(0, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f651v"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(190, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6niw0"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(380, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7uw0"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(570, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wln33"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(760, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lq1yc"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(950, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ek5v"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(1140, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uitxq"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(1330, 0, 190, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rvyy"]
+atlas = ExtResource("1_hmdus")
+region = Rect2(2470, 0, 190, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gk5g6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuldt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f651v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6niw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7uw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wln33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lq1yc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ek5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uitxq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rvyy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="Stone" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gk5g6")
+frame_progress = 0.6589263
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(-3, 105, 34, 92, 2, -86, -8, -87, -38, 90)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

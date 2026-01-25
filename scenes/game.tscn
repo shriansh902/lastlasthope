@@ -1,4 +1,4 @@
-[gd_scene load_steps=392 format=4 uid="uid://dcd3a1kgpaodk"]
+[gd_scene load_steps=396 format=4 uid="uid://dcd3a1kgpaodk"]
 
 [ext_resource type="Script" uid="uid://dri33ujkgnvhg" path="res://scripts/level0.gd" id="1_ghitk"]
 [ext_resource type="Texture2D" uid="uid://bi1b6qrhm5yxd" path="res://assets/sprites/scifi/32x32/scifi_boxes_1a1a.png" id="1_p4npv"]
@@ -109,12 +109,15 @@
 [ext_resource type="Texture2D" uid="uid://csqss0hxddphf" path="res://assets/sprites/free-city-backgrounds-pixel-art/city 2/2.png" id="105_ghitk"]
 [ext_resource type="Script" uid="uid://ds0ds5faq566l" path="res://scripts/background_layer.gd" id="106_1va0p"]
 [ext_resource type="Texture2D" uid="uid://3mlbu5s7ml7u" path="res://assets/sprites/scifi/scifi_4b1a-1.png" id="107_rundi"]
-[ext_resource type="PackedScene" uid="uid://cg0n3x0wikm1i" path="res://scenes/boss0.tscn" id="111_2tvof"]
-[ext_resource type="Texture2D" uid="uid://dtoty7usay0lh" path="res://shriansh/antihero-healthbar_Background.png" id="111_rundi"]
-[ext_resource type="Texture2D" uid="uid://lon5h1fwg4j2" path="res://shriansh/antihero-healthbar_Health.png" id="112_7kwaa"]
+[ext_resource type="Texture2D" uid="uid://7hfe7ui2kywa" path="res://assets/healthbar_under.png" id="111_rundi"]
+[ext_resource type="Texture2D" uid="uid://bgf8gm671opcv" path="res://assets/healthbar_over.png" id="112_7kwaa"]
 [ext_resource type="AudioStream" uid="uid://b2k8i7fass0vf" path="res://assets/sprites/audio/Vent_airflow.wav" id="112_eky20"]
 [ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="112_fsry6"]
+[ext_resource type="Texture2D" uid="uid://rud4vu1ltrty" path="res://assets/healthbar_progress.png" id="113_jye5l"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="114_o3ulk"]
+[ext_resource type="PackedScene" uid="uid://bklphi6i6b4df" path="res://scenes/basicenemy1.tscn" id="117_jye5l"]
+[ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="118_jye5l"]
+[ext_resource type="PackedScene" uid="uid://dv8kv0nvgeg7d" path="res://scenes/advenemy1.tscn" id="118_rvhxa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7fux8"]
 texture = ExtResource("1_p4npv")
@@ -18952,6 +18955,9 @@ glow_intensity = 0.86
 glow_strength = 1.4
 glow_bloom = 0.59
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7kwaa"]
+size = Vector2(71, 63)
+
 [node name="GAME" type="Node2D"]
 script = ExtResource("1_ghitk")
 
@@ -18971,7 +18977,6 @@ environment = SubResource("Environment_pf1dq")
 color = Color(0.35816824, 0.76697904, 0.91123164, 1)
 
 [node name="HUD" type="CanvasLayer" parent="."]
-script = ExtResource("112_fsry6")
 
 [node name="Control" type="Control" parent="HUD"]
 layout_mode = 3
@@ -18980,29 +18985,50 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("112_fsry6")
 
 [node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
 layout_mode = 0
-offset_left = 4.0
-offset_top = -67.0
-offset_right = 172.0
-offset_bottom = 14.0
-scale = Vector2(1.82, 1.82)
+offset_left = 86.00001
+offset_top = 36.0
+offset_right = 590.0
+offset_bottom = 148.0
+scale = Vector2(0.65, 0.65)
 texture_under = ExtResource("111_rundi")
-texture_progress = ExtResource("112_7kwaa")
+texture_over = ExtResource("112_7kwaa")
+texture_progress = ExtResource("113_jye5l")
 
 [node name="Player" parent="." instance=ExtResource("114_o3ulk")]
-position = Vector2(-1423.6648, -897.8789)
+position = Vector2(-29.72992, -33.139923)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(1.6647949, -0.12109375)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("111_2tvof")]
-position = Vector2(-800, -968)
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("112_eky20")
 autoplay = true
 bus = &"SFX_bus"
+
+[node name="CharacterBody2D2" parent="." instance=ExtResource("117_jye5l")]
+position = Vector2(841, -375)
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("117_jye5l")]
+position = Vector2(-505, -406)
+
+[node name="CharacterBody2D4" parent="." instance=ExtResource("118_rvhxa")]
+position = Vector2(-338, -472)
+
+[node name="ffff" type="Area2D" parent="."]
+position = Vector2(-1655, -926)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ffff"]
+position = Vector2(-31.5, -2.5)
+shape = SubResource("RectangleShape2D_7kwaa")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("118_jye5l")]
+
+[connection signal="body_entered" from="ffff" to="." method="_on_ffff_body_entered"]

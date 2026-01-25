@@ -9,6 +9,7 @@ extends CharacterBody2D
 # Toggle this if your sprite faces LEFT in the png
 @export var sprite_default_faces_left: bool = false 
 @export var smash_frame : int = 30
+signal dead
 # --- NODES ---
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wall_checker: RayCast2D = $WallChecker
@@ -87,6 +88,8 @@ func _physics_process(delta):
 		STATE.DIE:
 			velocity.x = 0
 			anim.play("Die")
+			emit_signal("dead")
+			
 
 	move_and_slide()
 

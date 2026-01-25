@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkdcdba0mytxc"]
+
+[ext_resource type="Texture2D" uid="uid://baskswtvam4xj" path="res://assets/PNG/environment/hand-removebg-preview.png" id="1_eyfoh"]
+
+[node name="hand" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_eyfoh")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-68, -28, -97, 44, -47, 140, 12, 151, 87, 117, 81, 44, 54, -70, -35, -74)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://dejtvkwqjv0pm"]
+[gd_scene load_steps=26 format=4 uid="uid://dejtvkwqjv0pm"]
 
 [ext_resource type="Texture2D" uid="uid://bfrusi1kn56bd" path="res://assets/sprites/1718.png" id="1_2aawl"]
 [ext_resource type="Script" uid="uid://bqgs1xqd6wer5" path="res://scripts/under_water_1(c).gd" id="1_2n2ca"]
@@ -7,8 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://dq45fj1me7jcy" path="res://scenes/advenemy3_2d.tscn" id="4_bq4jt"]
 [ext_resource type="Texture2D" uid="uid://d0446liwjsxjr" path="res://assets/sprites/Assets/background.png" id="5_4lnxw"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="6_a0b6i"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="7_75kew"]
 [ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="7_f4chs"]
+[ext_resource type="Texture2D" uid="uid://7hfe7ui2kywa" path="res://assets/healthbar_under.png" id="8_cyfob"]
+[ext_resource type="Texture2D" uid="uid://bgf8gm671opcv" path="res://assets/healthbar_over.png" id="9_20qe6"]
 [ext_resource type="AudioStream" uid="uid://bu52rapkfhjc6" path="res://assets/sprites/audio/01 - DavidKBD - Purgatory Pack - Purgatory.ogg" id="9_khku4"]
+[ext_resource type="Texture2D" uid="uid://rud4vu1ltrty" path="res://assets/healthbar_progress.png" id="10_mtxjh"]
+[ext_resource type="PackedScene" uid="uid://bklphi6i6b4df" path="res://scenes/basicenemy1.tscn" id="14_cyfob"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tj7qd"]
 texture = ExtResource("1_2aawl")
@@ -4862,6 +4867,28 @@ limit_top = 0
 limit_right = 1554
 limit_bottom = 506
 
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_75kew")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 86.00001
+offset_top = 36.0
+offset_right = 590.0
+offset_bottom = 148.0
+scale = Vector2(0.65, 0.65)
+texture_under = ExtResource("8_cyfob")
+texture_over = ExtResource("9_20qe6")
+texture_progress = ExtResource("10_mtxjh")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("7_f4chs")]
@@ -4885,6 +4912,12 @@ shape = SubResource("RectangleShape2D_vfh01")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_khku4")
 bus = &"music_bus"
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("14_cyfob")]
+position = Vector2(158, 48)
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("14_cyfob")]
+position = Vector2(299, 49)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

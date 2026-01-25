@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://1fqr80vr44g6"]
+[gd_scene load_steps=47 format=3 uid="uid://1fqr80vr44g6"]
 
 [ext_resource type="Texture2D" uid="uid://dlb0ox2667ovl" path="res://assets/sprites/jungle tileset/jungle tileset.png" id="1_8po2x"]
 [ext_resource type="Texture2D" uid="uid://b4ojpmw7vb328" path="res://assets/sprites/parallax background/plx-2.png" id="3_p0x1q"]
@@ -16,7 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://c4arwgiup85n8" path="res://assets/sprites/SNES - Super Metroid - Enemies - Enemies.png" id="15_0wy1e"]
 [ext_resource type="Texture2D" uid="uid://cvv3uqtetu0ou" path="res://assets/sprites/men.png" id="17_472g7"]
 [ext_resource type="PackedScene" uid="uid://ceaes0if7fwsr" path="res://scenes/pause_menu.tscn" id="17_cw4sh"]
+[ext_resource type="Script" uid="uid://bqwr82idnxstt" path="res://scripts/hud.gd" id="17_xdsxh"]
 [ext_resource type="PackedScene" uid="uid://b5qcitgtpdkdy" path="res://scenes/character_body_2d.tscn" id="17_xervj"]
+[ext_resource type="Texture2D" uid="uid://7hfe7ui2kywa" path="res://assets/healthbar_under.png" id="18_ffshv"]
+[ext_resource type="Texture2D" uid="uid://bgf8gm671opcv" path="res://assets/healthbar_over.png" id="19_ead2v"]
+[ext_resource type="Texture2D" uid="uid://rud4vu1ltrty" path="res://assets/healthbar_progress.png" id="20_fwj37"]
+[ext_resource type="PackedScene" uid="uid://b278bqi8mvtis" path="res://scenes/advenemy4.tscn" id="22_ffshv"]
 
 [sub_resource type="GDScript" id="GDScript_p0x1q"]
 script/source = "extends Node2D
@@ -11859,11 +11864,11 @@ position = Vector2(439, 161)
 rotation = -3.1415925
 scale = Vector2(0.2, 0.2)
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("17_xervj")]
+[node name="Player" parent="." instance=ExtResource("17_xervj")]
 z_index = 106
-position = Vector2(-383, -101)
+position = Vector2(-405, -84)
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(2.5, 2.5)
 limit_left = -426
 limit_top = -264
@@ -11920,9 +11925,34 @@ repeat_times = 5
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax2D5"]
 texture = ExtResource("5_08du0")
 
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_xdsxh")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 86.00001
+offset_top = 36.0
+offset_right = 590.0
+offset_bottom = 148.0
+scale = Vector2(0.65, 0.65)
+texture_under = ExtResource("18_ffshv")
+texture_over = ExtResource("19_ead2v")
+texture_progress = ExtResource("20_fwj37")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("17_cw4sh")]
+
+[node name="CharacterBody2D2" parent="." instance=ExtResource("22_ffshv")]
+position = Vector2(187, 236)
 
 [connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
 [connection signal="pressed" from="Area2D2/Button" to="." method="_on_button_pressed"]

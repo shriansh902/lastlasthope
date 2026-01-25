@@ -3411,6 +3411,7 @@ wait_time = 0.2
 one_shot = true
 
 [node name="Label" type="Label" parent="."]
+visible = false
 offset_left = -18.0
 offset_top = -52.0
 offset_right = 22.0
@@ -3493,7 +3494,8 @@ bus = &"SFX_bus"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AudioPlayer"]
 stream = ExtResource("46_ipx4o")
-max_distance = 650.0
+max_distance = 203.0
+attenuation = 6.4980183
 bus = &"SFX_bus"
 
 [node name="jump" type="AudioStreamPlayer2D" parent="AudioPlayer"]
